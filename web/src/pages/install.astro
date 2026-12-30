@@ -13,15 +13,15 @@ const sampleVersion = sampleBrand?.version ?? '1.0.0';
 
 <Layout
   title="Install — BRAND-Atoms"
-  description="Install the brandatom CLI or fetch atoms directly from brand-atoms.com."
+  description="Fetch brand exports from brand-atoms.com, or install the brandatom CLI v0.1.1."
   section="install"
 >
   <header class="hero">
     <h1>Install</h1>
     <p class="lede">
-      Two ways to consume Brand Atoms: the <code>brandatom</code> CLI for terminals
-      and CI, or direct HTTP fetch for AI agents and runtimes. Pick one and skip to
-      <a href="/how-to-use">How to use</a>.
+      Two ways to consume Brand Atoms: direct HTTP fetch of this site's exports,
+      which is the maintained way, or the <code>brandatom</code> CLI, v0.1.1. Pick
+      one and skip to <a href="/how-to-use">How to use</a>.
     </p>
   </header>
 
@@ -38,8 +38,13 @@ const sampleVersion = sampleBrand?.version ?? '1.0.0';
   <section class="section" id="cli">
     <h2>brandatom CLI</h2>
     <p class="section-lede">
-      A single static binary. Browses the catalog, inspects a brand, and applies a
+      A single binary. Browses the catalog, inspects a brand, and applies a
       brand to your local project — Tailwind, Xcode, Android, or vanilla CSS.
+    </p>
+    <p class="format-note">
+      The CLI is at v0.1.1. Its source is no longer in this repository, so this
+      repository does not build new versions. The maintained way to get brand data
+      is this site and its <a href="#http">JSON and other exports</a>.
     </p>
 
     <h3 class="sub">Homebrew — macOS &amp; Linux</h3>
@@ -59,17 +64,6 @@ const sampleVersion = sampleBrand?.version ?? '1.0.0';
 scoop install brandatom</code></pre>
     </div>
 
-    <h3 class="sub">From source — anywhere with Go ≥ 1.22</h3>
-    <div class="code-block">
-      <div class="code-head">
-        <code class="code-lang">shell</code>
-      </div>
-      <pre><code>git clone https://github.com/convergent-systems-co/branding-library
-cd branding-library/src/brandatom
-go build -o brandatom ./cmd/brandatom
-./brandatom --version</code></pre>
-    </div>
-
     <p class="check">
       Verify:
       <code>brandatom --version</code> prints a SemVer string. If it doesn't, the
@@ -80,7 +74,7 @@ go build -o brandatom ./cmd/brandatom
   <section class="section" id="http">
     <h2>HTTP fetch — for AI agents and runtimes</h2>
     <p class="section-lede">
-      No install. Every atom is reachable as a static file under
+      No install. Every brand is reachable as a static file under
       <code>https://brand-atoms.com/dist/</code> with deterministic paths. Pick the
       emitter that matches your runtime.
     </p>

@@ -124,6 +124,12 @@ respect every rules entry, and use references.fonts for type.`}</code></pre>
       Concrete worked examples for each consumer. Substitute
       <code>{sampleSlug}@{sampleVersion}</code> with the brand you want.
     </p>
+    <p class="format-note">
+      Recipes that run <code>brandatom</code> need the CLI, which is at v0.1.1 and
+      whose source is no longer in this repository (see
+      <a href="/install#cli">Install</a>). The maintained way in is this site and
+      its JSON exports.
+    </p>
 
     <article class="recipe">
       <h3>Tailwind project — one command</h3>
@@ -138,8 +144,8 @@ brandatom brand {sampleSlug}@{sampleVersion} apply --dry-run    # preview the di
 brandatom brand {sampleSlug}@{sampleVersion} apply              # commit the change</code></pre>
       </div>
       <p class="recipe-note">
-        Then use <code>bg-brand-primary</code>, <code>text-brand-on-identity</code>,
-        <code>bg-swatch-clay</code>, <code>font-heading</code>, etc. in your markup.
+        Then use <code>bg-brandatom-primary</code>, <code>bg-brandatom-surface</code>,
+        <code>text-brandatom-text</code>, etc. in your markup.
       </p>
     </article>
 
@@ -226,7 +232,7 @@ brandatom brand {sampleSlug}@{sampleVersion} apply --format swift</code></pre>
 brandatom brand {sampleSlug}@{sampleVersion} apply --format android</code></pre>
       </div>
       <p class="recipe-note">
-        Reference in Kotlin via <code>R.color.bra_primary</code> after a Gradle
+        Reference in Kotlin via <code>R.color.brandatom_primary</code> after a Gradle
         sync. Pure Kotlin tokens also available at
         <code>{`/dist/brands/${sampleSlug}/${sampleVersion}/kotlin/BrandTokens.kt`}</code>.
       </p>
@@ -463,7 +469,7 @@ brandatom brands list --json | jq '.[].slug' # machine-readable</code></pre>
 
     <p class="extend-note">
       Repo:
-      <a class="ext-link" href="https://github.com/convergent-systems-co/branding-library">github.com/convergent-systems-co/branding-library</a>.
+      <a class="ext-link" href="https://github.com/convergent-systems-co/brand-atoms">github.com/convergent-systems-co/brand-atoms</a>.
     </p>
 
     <p class="extend-note">

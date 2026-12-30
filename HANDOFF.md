@@ -14,7 +14,7 @@ This is a living document: edit it as items move between sections.
 - **Output formats per brand:** 9 (YAML, JSON, W3C tokens, CSS, SCSS,
   Tailwind, Figma tokens, Swift, Kotlin, Markdown)
 - **Live site:** [brand-atoms.com](https://brand-atoms.com)
-- **CLI:** `brandatom` v0.1.1 — brew + scoop install live
+- **CLI:** removed from this repository (`e94166a`); the v0.1.x releases remain
 - **Last commit on `main`:** `bf9700c` (pre-handoff bump)
 - **Session commit count:** 53. Stale PRs #15/#16/#17/#18 from 2026-05-17 either merged or superseded by current main; GitHub Enterprise prevents API-side closes — close them manually in the UI.
 
@@ -158,8 +158,8 @@ decreasing order of usefulness for the catalog's primary audiences
       Android)
 - [x] brew formula at `convergent-systems-co/homebrew-tap`
 - [x] Scoop manifest at `convergent-systems-co/scoop-bucket`
-- [x] Cross-repo release publish workflow
-      (`.github/workflows/brandatom-release.yml`)
+- [x] Cross-repo release publish workflow (since removed, with the CLI
+      source)
 - [x] Copy-AI-prompt button on every brand detail page
 - [x] `/instructions` page
 
@@ -174,15 +174,6 @@ decreasing order of usefulness for the catalog's primary audiences
       agent fetches the page, extracts CSS variables + visible
       colors + fonts, and proposes a draft brand.yaml + palette atom
       for human review. Pipeline TBD.
-- [ ] **`brandatom apply` for more project types:**
-  - [ ] Flutter (`pubspec.yaml` + `lib/` Dart constants)
-  - [ ] React Native (theme.js / `colors.ts`)
-  - [ ] .NET (resource dictionary or constants)
-  - [ ] Plain Bash / dotenv (color variables for shell prompts)
-- [ ] **`brandatom diff <a> <b>`** — show what differs between two
-      brand versions or two brands.
-- [ ] **`brandatom validate <path>`** — lint a local atom YAML
-      against the schema before opening a PR.
 
 ### Distribution / consumption
 
@@ -226,10 +217,6 @@ decreasing order of usefulness for the catalog's primary audiences
       after `cd6d55e` but the assertion grammar (`no
       cloudflare/wrangler-action regression`) is brittle; rewrite
       against a less stringy contract.
-- [ ] **`dist/` collision in `.gitignore`** — fixed for
-      `src/brandatom/dist/` via explicit unignore. If any other
-      `dist/` source dirs ever get added, they'll silently disappear
-      again. Consider renaming `src/brandatom/dist/` → `src/brandatom/install/`.
 - [ ] **brandatom-v0.1.0** — exists as a binaries-only release on
       GitHub from the gitignore-collision incident. Either delete or
       annotate as deprecated.

@@ -8,7 +8,7 @@ Report privately by emailing the maintainer at **`thomas.polliard@jmfamily.com`*
 
 - A clear description of the vulnerability.
 - Steps to reproduce (or a proof-of-concept) — enough detail to confirm the issue.
-- The affected component: catalog atoms, build tooling, the Astro site, the `brandatom` CLI, the deploy pipeline, or a dependency.
+- The affected component: catalog atoms, build tooling, the Astro site, the deploy pipeline, or a dependency.
 - Your assessment of severity and impact.
 - Whether you've disclosed elsewhere (other vendors, public mailing lists, etc.).
 
@@ -20,7 +20,6 @@ In scope:
 
 - The build / validate / emit pipeline (`tools/`).
 - The Astro site (`web/`) and its deploy chain.
-- The `brandatom` CLI (`src/brandatom/`).
 - The CDN distribution (`brand-atoms.com/dist/...`).
 - Repository configuration: workflows, branch protection, secrets handling, dependency pins.
 
@@ -36,7 +35,6 @@ After a fix is live, we publish:
 
 - A short post-mortem in the commit message of the fix.
 - A `SECURITY-NOTE` line in HANDOFF.md if the fix changed user-visible behavior or required action by consumers.
-- An entry in the next `brandatom` release notes if the CLI was affected.
 
 We do **not** publish:
 

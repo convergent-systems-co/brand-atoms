@@ -13,17 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.ref_name }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_PAGES_PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Images and fonts are stored in LFS; without this the deploy
+          # publishes pointer files.
+          lfs: true
 
       - uses: pnpm/action-setup@v6
-        with:
-          version: 10
 
       - uses: actions/setup-node@v4
         with:
@@ -35,19 +35,35 @@ jobs:
         working-directory: web
         run: pnpm install --frozen-lockfile
 
+      # A tag can point at any commit, so check it before it reaches production.
+      - name: Validate library
+        run: pnpm validate
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Run web tests
+        run: cd web && pnpm test
+
+      - name: Type check web
+        run: cd web && pnpm check
+
       - name: build
         working-directory: web
-        run: npm run build
+        run: pnpm run build
 
       # Cloudflare Pages deploy.
       # Requires (set by seed issue: "Wire Cloudflare Pages deployment"):
-      #   secrets.CLOUDFLARE_API_TOKEN     scope: Account.Cloudflare Pages:Edit
+      #   secrets.CLOUDFLARE_ACCOUNT_TOKEN scope: Account.Cloudflare Pages:Edit
       #   secrets.CLOUDFLARE_ACCOUNT_ID
       #   vars.CLOUDFLARE_PAGES_PROJECT    the Pages project name
       - name: deploy (Cloudflare Pages)
         if: env.CLOUDFLARE_PAGES_PROJECT != ''
+        working-directory: web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_ACCOUNT_TOKEN }}
         run: |
-          npx --yes wrangler@latest pages deploy web/dist \
+          pnpm exec wrangler pages deploy dist \
             --project-name="$CLOUDFLARE_PAGES_PROJECT" \
             --branch=main
 
