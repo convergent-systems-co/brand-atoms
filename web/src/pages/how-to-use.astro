@@ -191,7 +191,7 @@ respect every rules entry, and use the fonts array for type.`}</code></pre>
 module.exports = { ...brand, content: ['./src/**/*.{html,js,jsx,ts,tsx}'] };`}</code></pre>
       </div>
       <p class="recipe-note">
-        Then use <code>bg-brand-primary</code>, <code>text-brand-on-identity</code>,
+        Then use <code>bg-brand-primary</code>, <code>text-role-light-text-primary</code>,
         <code>font-heading</code>, etc. in your markup.
       </p>
     </article>
@@ -242,8 +242,8 @@ export default function RootLayout({ children }) {
 h1 { font-family: var(--font-heading); }`}</code></pre>
       </div>
       <p class="recipe-note">
-        Brand-level roles such as <code>on-identity</code> and <code>mark</code> are in
-        the same file as <code>--brand-color-*</code> properties.
+        Brand-level roles are in the same file as <code>--brand-color-*</code>
+        properties. Which roles exist differs from brand to brand.
       </p>
     </article>
 
@@ -327,9 +327,9 @@ h1 { font-family: var(--font-heading); }`}</code></pre>
       </div>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">site.scss</code></div>
-        <pre><code>{`@import 'tokens';
+        <pre><code>{`@use 'tokens' as *;
 
-.card { background: $brand-surface; color: $brand-text-primary; }`}</code></pre>
+.card { background: $light-surface; color: $light-text-primary; }`}</code></pre>
       </div>
     </article>
 
