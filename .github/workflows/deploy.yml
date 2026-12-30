@@ -44,6 +44,15 @@ jobs:
       - name: Validate library
         run: pnpm validate
 
+      - name: Run tests
+        run: pnpm test
+
+      - name: Run web tests
+        run: cd web && pnpm test
+
+      - name: Type check web
+        run: cd web && pnpm check
+
       - name: Build converter outputs
         run: pnpm build
 
