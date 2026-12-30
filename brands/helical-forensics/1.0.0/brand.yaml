@@ -14,7 +14,8 @@ provenance:
     First version of an original identity, December 2026. The colors were chosen
     for this brand and are not taken from an existing website; helicalforensics.com
     had no site when this was written. The logo is included
-    at the request of the project owner.
+    with the authorization of this project's owner. All rights to the name and
+    logo are reserved; see NOTICE.
 
 references:
   palette: helical-forensics@1.0.0
@@ -70,6 +71,7 @@ assets:
       - id: one-ink
         file: assets/mark-one-ink.svg
         colorScheme: monochrome-dark
+        intendedMode: light
         format: svg
         dimensions: { width: 64, height: 64 }
   - id: logo
@@ -131,7 +133,7 @@ rules:
     minRatio: 4.5
     standard: WCAG-AA
     severity: error
-    rationale: Links and section peaks use the brand green, at text size.
+    rationale: Links use the brand green at text size.
   - type: forbiddenTreatment
     target: assets.logo
     treatments: [recolored, gradient-fill, drop-shadow, stretched, rotated, on-busy-photo]
