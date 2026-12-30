@@ -40,9 +40,8 @@ const parseArgs = (argv: string[]): CliArgs => {
 };
 
 // ─── Catalog index ────────────────────────────────────────────────────
-// A global JSON summary at <outDir>/index.json. The `brandatom` CLI fetches
-// this to render `brands list`, `palettes list`, `fonts list` without having
-// to parse every brand.json.
+// A global JSON summary at <outDir>/index.json, so that consumers can list
+// the catalog without parsing every brand.json.
 
 type CatalogBrandEntry = {
   slug: string;

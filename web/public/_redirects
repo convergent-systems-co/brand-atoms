@@ -2,7 +2,9 @@
 # Syntax: <source> <destination> [<status>]
 # 308 = Permanent Redirect (preserves method + body)
 
-# 2026-05-19: /instructions split into /install + /how-to-use.
-# Old links land on /install; the install page links onward to /how-to-use.
-/instructions /install 308
-/instructions/* /install 308
+# /instructions was split into /install and /how-to-use; /install was removed
+# with the CLI. Both now land on /how-to-use.
+/instructions /how-to-use 308
+/instructions/* /how-to-use 308
+/install /how-to-use 308
+/install/* /how-to-use 308

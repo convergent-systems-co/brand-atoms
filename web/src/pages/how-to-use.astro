@@ -17,14 +17,16 @@ const sampleVersion = sampleBrand?.version ?? '1.0.0';
     <h1>How to use</h1>
     <p class="lede">
       Every way to apply a brand, palette, or font from <a href="/">brand-atoms.com</a>
-      to a real project. Not installed yet?
-      <a href="/install">Install the CLI</a> or read the
-      <a href="/install#http">direct HTTP fetch</a> pattern.
+      to a real project. There is nothing to install: every file is served over
+      HTTP, and each <a href="/brands">brand page</a> has a <em>Copy AI prompt</em>
+      button and download links.
     </p>
   </header>
 
   <nav class="toc" aria-label="On this page">
     <a href="#ai">AI agents</a>
+    <span>·</span>
+    <a href="#concepts">Concepts</a>
     <span>·</span>
     <a href="#humans">Humans</a>
     <span>·</span>
@@ -40,6 +42,11 @@ const sampleVersion = sampleBrand?.version ?? '1.0.0';
     <p class="section-lede">
       Render in-brand output every time. Brand Atoms gives you a deterministic
       contract — pick the format that matches your runtime.
+    </p>
+
+    <p class="format-note">
+      The quickest way: open a brand under <a href="/brands">/brands</a>, press
+      <em>Copy AI prompt</em>, and paste it into your assistant.
     </p>
 
     <ol class="numbered-steps">
@@ -85,6 +92,48 @@ respect every rules entry, and use the fonts array for type.`}</code></pre>
     </div>
   </section>
 
+  <section class="section" id="concepts">
+    <h2>The atom model — the 60-second version</h2>
+    <p class="section-lede">
+      Three concepts. Everything else is mechanical.
+    </p>
+
+    <div class="concepts">
+      <article class="concept">
+        <div class="concept-icon" style="background: var(--primary)"></div>
+        <h3>Atoms</h3>
+        <p>
+          The leaves. A <code>palette</code> is swatches + light/dark role mappings;
+          a <code>font</code> is family, weights, classification, source, and CDN
+          URLs where mirrored. Every atom lives at
+          <code>&lt;kind&gt;/&lt;slug&gt;/&lt;version&gt;/atom.yaml</code> and is
+          versioned with semver.
+        </p>
+      </article>
+      <article class="concept">
+        <div class="concept-icon" style="background: var(--accent)"></div>
+        <h3>Brands</h3>
+        <p>
+          The compositions. A <code>brand</code> picks one palette and a set of
+          fonts by reference, adds semantic role overrides
+          (<code>primary</code>, <code>identity</code>, <code>accent</code>), and
+          attaches structured assets (logos, favicons, og-images).
+        </p>
+      </article>
+      <article class="concept">
+        <div class="concept-icon" style="background: var(--warning)"></div>
+        <h3>Rules</h3>
+        <p>
+          The contracts. A brand declares typed constraints —
+          <code>contrastRatio</code>, <code>colorChoice</code>,
+          <code>forbiddenTreatment</code>, <code>fontPairing</code>, and seven more
+          — that an AI iterates programmatically. No opaque prose: every rule has a
+          target, parameters, severity, and rationale.
+        </p>
+      </article>
+    </div>
+  </section>
+
   <section class="section" id="humans">
     <h2>For humans</h2>
     <p class="section-lede">
@@ -125,28 +174,25 @@ respect every rules entry, and use the fonts array for type.`}</code></pre>
       Concrete worked examples for each consumer. Substitute
       <code>{sampleSlug}@{sampleVersion}</code> with the brand you want.
     </p>
-    <p class="format-note">
-      Recipes that run <code>brandatom</code> need the CLI, which is at v0.1.1 and
-      whose source is no longer in this repository (see
-      <a href="/install#cli">Install</a>). The maintained way in is this site and
-      its JSON exports.
-    </p>
 
     <article class="recipe">
-      <h3>Tailwind project — one command</h3>
+      <h3>Tailwind project</h3>
       <p>
-        Inject a <code>brandatom</code> color block into <code>theme.extend.colors</code>.
-        <code>brandatom</code> detects <code>tailwind.config.*</code> and writes in place.
+        Download the brand's config and spread it into yours.
       </p>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">shell</code></div>
-        <pre><code>cd my-tailwind-app
-brandatom brand {sampleSlug}@{sampleVersion} apply --dry-run    # preview the diff
-brandatom brand {sampleSlug}@{sampleVersion} apply              # commit the change</code></pre>
+        <pre><code>{`curl -o brand.tailwind.cjs \\
+  https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/tailwind/tailwind.config.cjs`}</code></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><code class="code-lang">tailwind.config.js</code></div>
+        <pre><code>{`const brand = require('./brand.tailwind.cjs');
+module.exports = { ...brand, content: ['./src/**/*.{html,js,jsx,ts,tsx}'] };`}</code></pre>
       </div>
       <p class="recipe-note">
-        Then use <code>bg-brandatom-primary</code>, <code>bg-brandatom-surface</code>,
-        <code>text-brandatom-text</code>, etc. in your markup.
+        Then use <code>bg-brand-primary</code>, <code>text-brand-on-identity</code>,
+        <code>font-heading</code>, etc. in your markup.
       </p>
     </article>
 
@@ -193,50 +239,38 @@ export default function RootLayout({ children }) {
   font-family: var(--font-body);
 }
 .cta { background: var(--color-primary); color: var(--color-background); }
-h1 { font-family: var(--font-heading); }
-code { font-family: var(--font-mono); }`}</code></pre>
+h1 { font-family: var(--font-heading); }`}</code></pre>
       </div>
       <p class="recipe-note">
-        Need the full role set including <code>on-identity</code>, <code>mark</code>,
-        and dark-mode-specific roles? Use the Tailwind or SCSS emitter — the CSS
-        emitter resolves to the active mode only.
+        Brand-level roles such as <code>on-identity</code> and <code>mark</code> are in
+        the same file as <code>--brand-color-*</code> properties.
       </p>
     </article>
 
     <article class="recipe">
       <h3>iOS — Swift</h3>
       <p>
-        Inside an <code>*.xcodeproj</code> directory, the CLI emits a
-        <code>Brand.swift</code> with a <code>BrandAtoms</code> enum of
-        <code>UIColor</code> constants next to the project.
+        The Swift export holds SwiftUI <code>Color</code> constants and font names.
+        Add the file to your Xcode project.
       </p>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">shell</code></div>
-        <pre><code>cd MyApp
-brandatom brand {sampleSlug}@{sampleVersion} apply --format swift</code></pre>
+        <pre><code>{`curl -o BrandTokens.swift \\
+  https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/swift/BrandTokens.swift`}</code></pre>
       </div>
-      <p class="recipe-note">
-        Or fetch the site's SwiftUI <code>Color</code> export:
-        <code>{`curl -o Brand.swift https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/swift/BrandTokens.swift`}</code>
-      </p>
     </article>
 
     <article class="recipe">
-      <h3>Android — Kotlin / XML</h3>
+      <h3>Android — Kotlin</h3>
       <p>
-        Detects <code>app/src/main/AndroidManifest.xml</code> and writes
-        <code>app/src/main/res/values/brand-atoms.xml</code>.
+        The Kotlin export holds Jetpack Compose color and typography objects. Put
+        the file in your source tree.
       </p>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">shell</code></div>
-        <pre><code>cd MyAndroidApp
-brandatom brand {sampleSlug}@{sampleVersion} apply --format android</code></pre>
+        <pre><code>{`curl -o BrandTokens.kt \\
+  https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/kotlin/BrandTokens.kt`}</code></pre>
       </div>
-      <p class="recipe-note">
-        Reference in Kotlin via <code>R.color.brandatom_primary</code> after a Gradle
-        sync. Pure Kotlin tokens also available at
-        <code>{`/dist/brands/${sampleSlug}/${sampleVersion}/kotlin/BrandTokens.kt`}</code>.
-      </p>
     </article>
 
     <article class="recipe">
@@ -282,25 +316,18 @@ brandatom brand {sampleSlug}@{sampleVersion} apply --format android</code></pre>
     </article>
 
     <article class="recipe">
-      <h3>Tailwind — manual (no CLI)</h3>
-      <p>
-        Fetch the pre-built <code>tailwind.config.cjs</code> snippet and merge it
-        into yours by hand. Useful in CI where you can't run the binary.
-      </p>
-      <div class="code-block">
-        <div class="code-head"><code class="code-lang">shell</code></div>
-        <pre><code>{`curl https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/tailwind/tailwind.config.cjs`}</code></pre>
-      </div>
-    </article>
-
-    <article class="recipe">
       <h3>SCSS pipeline</h3>
       <p>
         SCSS variables for projects that haven't migrated to custom properties.
       </p>
       <div class="code-block">
-        <div class="code-head"><code class="code-lang">_brand.scss</code></div>
-        <pre><code>{`@import url("https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/scss/_tokens.scss");
+        <div class="code-head"><code class="code-lang">shell</code></div>
+        <pre><code>{`curl -o _tokens.scss \
+  https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/scss/_tokens.scss`}</code></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-head"><code class="code-lang">site.scss</code></div>
+        <pre><code>{`@import 'tokens';
 
 .card { background: $brand-surface; color: $brand-text-primary; }`}</code></pre>
       </div>
@@ -336,17 +363,14 @@ curl https://brand-atoms.com/dist/palettes/tailwind-blue/1.0.0/css/tokens.css`}<
     </article>
 
     <article class="recipe">
-      <h3>Browse from the terminal</h3>
+      <h3>Browse the catalog from a script</h3>
       <p>
-        Quick discovery without leaving the shell.
+        The catalog index lists every brand, palette, and font with its slug and
+        version.
       </p>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">shell</code></div>
-        <pre><code>brandatom brands list                         # all brands with primary swatches
-brandatom palettes list                       # all palettes with swatch previews
-brandatom fonts list                          # all fonts with specimen line
-brandatom brand {sampleSlug}@{sampleVersion} show          # streams resolved JSON to stdout
-brandatom brands list --json | jq '.[].slug' # machine-readable</code></pre>
+        <pre><code>{`curl -s https://brand-atoms.com/dist/index.json | jq -r '.brands[] | .slug + "@" + .version'`}</code></pre>
       </div>
     </article>
 
@@ -581,6 +605,41 @@ brandatom brands list --json | jq '.[].slug' # machine-readable</code></pre>
       white-space: pre;
     }
 
+    .concepts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .concepts { grid-template-columns: minmax(0, 1fr); }
+    }
+    .concept {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .concept-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .concept h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .concept p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .concept code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
     .paths {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));

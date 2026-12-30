@@ -2,6 +2,8 @@
  * Runs after `astro build`. Every /dist and /ai address shown by a built page or
  * by the AI index must exist in the build. Cloudflare Pages answers a missing
  * path with the home page and status 200, so nothing else reports it.
+ *
+ * It also fails when a page mentions the retired `brandatom` CLI.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -60,6 +62,15 @@ for (const file of files.filter((f) => f.endsWith('.html') || f.endsWith('ai/ind
       if (!exists(path) && !missing.has(path)) missing.set(path, relative(root, file));
     }
   }
+}
+
+const cli = files.filter(
+  (f) => /\.(html|json|txt|js)$/.test(f) && /\bbrandatom\b/i.test(readFileSync(f, 'utf8')),
+);
+if (cli.length > 0) {
+  console.error(`check-addresses: ${cli.length} file(s) mention the retired brandatom CLI:`);
+  for (const f of cli.slice(0, 30)) console.error(`  ${relative(root, f)}`);
+  process.exit(1);
 }
 
 if (checked === 0) {

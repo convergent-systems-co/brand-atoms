@@ -13,7 +13,7 @@ brand-atoms/
 ├── brands/            # Compositions assembled from atoms
 ├── rules/                 # Typed constraint vocabulary
 ├── schemas/               # Catalog-specific JSON Schemas
-├── exports/               # CI-generated machine-readable exports
+├── exports/               # catalog export (currently empty)
 └── docs/                  # Human-readable documentation
 ```
 
@@ -36,12 +36,13 @@ brand-atoms/
 
 ## How to consume
 
-Machine-readable exports are published in [`exports/`](./exports/) on every release:
+Exports are built from the YAML atoms on every deploy and served from `https://brand-atoms.com/dist/`:
 
-- `exports/manifest.json` — lightweight discovery (name, version, counts)
-- `exports/catalog.json` — full catalog dump (every atom, composition, rule)
+- `dist/index.json` lists every brand, palette, and font
+- `dist/brands/<slug>/<version>/` holds each brand in nine formats
+- `dist/palettes/<slug>/<version>/` and `dist/fonts/<slug>/<version>/` hold each palette and font
 
-Exports are deterministic, signed, and versioned. See [`ATOMS.yml`](./ATOMS.yml) for the manifest and the conformance spec.
+Addresses use the full version. Exports are not signed; signed exports are planned for v1.0 ([#39](https://github.com/convergent-systems-co/brand-atoms/issues/39)). `exports/catalog.json` in this repository is currently empty. See [How to use](https://brand-atoms.com/how-to-use) for examples and [`ATOMS.yml`](./ATOMS.yml) for the catalog manifest.
 
 ## How to contribute
 

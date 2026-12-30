@@ -29,9 +29,7 @@ Out of scope:
 - Wrong hex values or stale provenance (regular issue or one-commit PR — welcome, but not a security report).
 - Third-party services we link to but don't operate (Cloudflare Pages, GitHub Actions, brand-owner web properties).
 
-## The `brandatom` CLI
-
-The `brandatom` CLI v0.1.1 is still distributed through Homebrew, Scoop and GitHub releases, but it is no longer maintained. Its source is no longer in this repository, and it will not receive fixes, including security fixes. Use the site's JSON and other exports instead.
+The `brandatom` CLI v0.1.1 is no longer maintained or offered here.
 
 ## What we publish about a fixed vulnerability
 
