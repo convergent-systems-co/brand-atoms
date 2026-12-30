@@ -1,0 +1,34 @@
+kind: font
+id: fira-mono
+version: 1.0.0
+name: Fira Mono
+description: >
+  Mozilla's monospaced companion to Fira Sans, without programming ligatures. Ships in Regular, Medium, and Bold with no italics — pick it for code and terminals where ligatures are unwanted.
+family: Fira Mono
+classification: monospace
+tags: [ monospace, code, terminal, mozilla ]
+
+provenance:
+  source: https://fonts.google.com/specimen/Fira+Mono
+  license: OFL-1.1
+  attribution: >
+    Designed by Carrois Apostrophe. Digitized data copyright 2012-2015, The Mozilla Foundation and Telefonica S.A. Licensed under the SIL Open Font License, Version 1.1.
+  importedDate: 2026-12-29
+
+source:
+  kind: google-fonts
+  family: Fira Mono
+  url: https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap
+
+fallbackStack:
+  - ui-monospace
+  - SFMono-Regular
+  - Menlo
+  - Consolas
+  - Liberation Mono
+  - monospace
+
+availableStyles:
+  - { weight: 400, style: normal }
+  - { weight: 500, style: normal }
+  - { weight: 700, style: normal }

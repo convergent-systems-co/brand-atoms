@@ -8,7 +8,8 @@
 
 The `brands/shell/` extension introduces a new atom subtype for terminal shell theming.
 Each shell brand atom extends a general brand identity with shell-specific bindings
-consumed by [aish](https://github.com/convergent-systems-co/aish):
+written for [aish](https://github.com/convergent-systems-co/aish). aish now loads its themes from
+[theme-atoms.com](https://theme-atoms.com/themes/index.json) rather than from this catalog. The bindings are:
 
 - Prompt symbol and powerline separator character
 - Semantic role bindings (primary, accent, error, warning, success, muted) as `#RRGGBB`

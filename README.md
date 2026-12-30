@@ -32,7 +32,7 @@ brand-atoms/
 
 ### Runtime consumers
 
-`aish`, `olympus`
+`olympus` (planned, through [theme-atoms](https://theme-atoms.com)). `aish` loads its themes from theme-atoms.com, not from this catalog.
 
 ## How to consume
 
