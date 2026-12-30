@@ -57,7 +57,7 @@ A brand composition assembles palette + font + glyph sets with semantic role map
 
 **Work:**
 
-- [x] PR `brands/shell/` schema to atoms-spec ([#35](https://github.com/convergent-systems-co/brand-atoms/issues/35))
+- [x] Add the `brands/shell/` schema to brand-atoms ([#35](https://github.com/convergent-systems-co/brand-atoms/issues/35), [#94](https://github.com/convergent-systems-co/brand-atoms/pull/94)). It was added here only, not to atoms-spec.
 - [x] Migrate 3 existing brands (nord, dracula, gruvbox) to shell extensions ([#36](https://github.com/convergent-systems-co/brand-atoms/issues/36))
 - [x] Add 7 new curated shell brands (powerline, minimal, classic variants) ([#37](https://github.com/convergent-systems-co/brand-atoms/issues/37))
 - [x] Validate against aish v0.2 theme loader ([#38](https://github.com/convergent-systems-co/brand-atoms/issues/38)). aish loads its themes from theme-atoms.com; the remaining integration work is [theme-atoms#7](https://github.com/convergent-systems-co/theme-atoms/issues/7).

@@ -16,7 +16,7 @@ brands/   ─references─→  palettes/  and  fonts/
 - **Font atom** — family + classification + weights + license + CDN URL, plus optional `variableAxes` for variable fonts. Stands alone. Lives at `fonts/<slug>/<semver>/atom.yaml`.
 - **Brand atom** — references one palette and a set of fonts by `slug@version`, adds semantic role overrides (`primary`, `identity`, `on-identity`, `accent`, …), attaches structured assets (logos, favicons), and declares typed constraints (`rules`). Lives at `brands/<slug>/<semver>/brand.yaml`.
 
-Atoms are addressable by `<slug>@<version>`. `slug@1` resolves to the latest 1.x; `slug@1.0.0` pins exactly. Semver is enforced.
+Atoms are addressable by `<slug>@<version>`. In a reference inside a YAML file, `slug@1` resolves to the latest 1.x and `slug@1.0.0` pins exactly; published `dist/` addresses use the full version. Semver is enforced.
 
 ## Schemas
 
@@ -74,15 +74,15 @@ The emitter contract: take a `ResolvedBrand`, return `{path, content}`. Stateles
 
 [Astro](https://astro.build) static site, deployed to Cloudflare Pages. Source of truth for the production deploy is `main` — every push to `main` triggers the `deploy` workflow.
 
-- `web/src/pages/` — page routes (Brands, Palettes, Fonts, Builder, Install, How to use, Request a brand).
+- `web/src/pages/` — page routes (Brands, Palettes, Fonts, Builder, How to use, Request a brand).
 - `web/src/layouts/Layout.astro` — global shell; CSS variables driven by the resolved `convergent-systems` brand so a change there flows through.
 - `web/src/lib/encyclopedia.ts` — loads atoms server-side at build time. The site is a static build of the catalog as it existed at deploy time; new atoms ship on the next deploy.
 - `web/public/dist/` — symlinked to the root `dist/` so atoms are served at `brand-atoms.com/dist/...` matching the documented HTTP-fetch paths.
-- `web/public/_redirects` — Cloudflare Pages redirects (e.g., `/instructions → /install 308`).
+- `web/public/_redirects` — Cloudflare Pages redirects (e.g., `/install → /how-to-use 308`).
 
 ## CLI (removed)
 
-The `brandatom` Go CLI is no longer in this repository; its source was removed in `e94166a`. The released v0.1.x binaries remain on GitHub. Nothing here builds or publishes new ones.
+The `brandatom` Go CLI is no longer in this repository; its source was removed in `e94166a`. The released v0.1.x binaries remain on GitHub, but the CLI is no longer maintained or offered, and nothing here builds or publishes new ones.
 
 ## CI / deploy
 

@@ -28,12 +28,12 @@ export const GET: APIRoute = () => {
     workflow: [
       '1. Fetch the catalog index at https://brand-atoms.com/dist/index.json to discover available brands, palettes, and fonts.',
       '2. Resolve a brand by slug@version. Fetch https://brand-atoms.com/dist/brands/{slug}/{version}/json/brand.json.',
-      '3. Honor every entry in brand.roles.colors verbatim. Use brand.references.fonts for typography.',
+      '3. Honor every entry in brand.roles.colors verbatim. Use the brand.fonts array for typography.',
       '4. Iterate brand.rules. Treat severity:error entries as hard constraints; severity:recommendation as strong defaults — explain any deviation.',
-      '5. Pin to an exact version (e.g. convergent-systems@1.0.0) for reproducibility, or a major version (convergent-systems@1) to ride non-breaking updates.',
+      '5. Pin to an exact version (e.g. convergent-systems@1.0.0). Published addresses have no major-only form.',
     ],
     systemPromptPattern:
-      "The user's brand is \"{slug}@{version}\". Before generating any branded output, fetch https://brand-atoms.com/dist/brands/{slug}/{version}/json/brand.json. Honor every roles.colors mapping verbatim, respect every rules entry (severity:error rules are non-negotiable), and apply references.fonts for all typography.",
+      "The user's brand is \"{slug}@{version}\". Before generating any branded output, fetch https://brand-atoms.com/dist/brands/{slug}/{version}/json/brand.json. Honor every roles.colors mapping verbatim, respect every rules entry (severity:error rules are non-negotiable), and apply the fonts array for all typography.",
   };
 
   return new Response(JSON.stringify(payload, null, 2), {

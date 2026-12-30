@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "prebuild": "cd .. && pnpm build && rm -rf web/public/dist && mkdir -p web/public/dist && cp -R dist/* web/public/dist/",
     "build": "astro build",
+    "postbuild": "node scripts/check-addresses.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "wrangler pages deploy dist --project-name brand-atoms",

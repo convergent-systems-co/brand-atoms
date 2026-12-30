@@ -29,6 +29,8 @@ Out of scope:
 - Wrong hex values or stale provenance (regular issue or one-commit PR — welcome, but not a security report).
 - Third-party services we link to but don't operate (Cloudflare Pages, GitHub Actions, brand-owner web properties).
 
+The `brandatom` CLI v0.1.1 is no longer maintained or offered here.
+
 ## What we publish about a fixed vulnerability
 
 After a fix is live, we publish:

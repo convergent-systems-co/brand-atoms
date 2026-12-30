@@ -151,7 +151,7 @@ const themeStyle = `
         <pre><code>{`Use the ${brand.id}@${brand.version} brand from brand-atoms.com.
 Fetch https://brand-atoms.com/dist/brands/${brand.id}/${brand.version}/json/brand.json
 and apply its role mappings (primary, accent, identity, etc.),
-reference the fonts in references.fonts, and honor every rule where
+reference the fonts in the fonts array, and honor every rule where
 severity is "error". Surface any deviation you choose to make.`}</code></pre>
       </details>
     </div>
@@ -166,7 +166,7 @@ severity is "error". Surface any deviation you choose to make.`}</code></pre>
       if (!btn || !label) return;
       const slug = root.getAttribute('data-brand-slug');
       const version = root.getAttribute('data-brand-version');
-      const prompt = `Use the ${slug}@${version} brand from brand-atoms.com.\nFetch https://brand-atoms.com/dist/brands/${slug}/${version}/json/brand.json\nand apply its role mappings (primary, accent, identity, etc.),\nreference the fonts in references.fonts, and honor every rule where\nseverity is "error". Surface any deviation you choose to make.`;
+      const prompt = `Use the ${slug}@${version} brand from brand-atoms.com.\nFetch https://brand-atoms.com/dist/brands/${slug}/${version}/json/brand.json\nand apply its role mappings (primary, accent, identity, etc.),\nreference the fonts in the fonts array, and honor every rule where\nseverity is "error". Surface any deviation you choose to make.`;
       btn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(prompt);
