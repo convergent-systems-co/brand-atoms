@@ -19,7 +19,7 @@ This section is the canonical specification for an `*-Atoms` catalog. It is writ
 
 This is mandated by the architectural principle. The ecosystem is “decentralized but cataloged” — catalogs are themselves decentralized. They can be donated to foundations, transferred to new maintainers, federated with external organizations, all independently. A monorepo couples all release cycles, all contributor communities, and all governance under one roof, which contradicts the principle.
 
-The existing Brand Atoms repository (`github.com/convergent-systems-co/branding-library`) already follows this pattern. Future catalogs follow the same model.
+The existing Brand Atoms repository (`github.com/convergent-systems-co/brand-atoms`) already follows this pattern. Future catalogs follow the same model.
 
 **Shared standards live in dedicated spec/tooling repos:**
 

@@ -135,7 +135,7 @@ Rules:
 ## When to open an issue instead of a PR
 
 - You found a brand that should exist but you can't author it yourself: open a Brand Request at [/request-brand](https://brand-atoms.com/request-brand). A maintainer triages.
-- You found a bug in the schema, emitter, or CLI: open an issue at `convergent-systems-co/branding-library/issues/new`.
+- You found a bug in the schema, emitter, or CLI: open an issue at `convergent-systems-co/brand-atoms/issues/new`.
 - You found a wrong hex value or stale provenance: open an issue or a one-commit PR — both are welcome.
 
 ## Decisions logged in HANDOFF.md

@@ -96,7 +96,7 @@ const brandCount = new Set(getBrands().map((b) => b.slug)).size;
       </button>
       <a
         class="btn-secondary"
-        href="https://github.com/convergent-systems-co/branding-library/issues/new?labels=brand-request"
+        href="https://github.com/convergent-systems-co/brand-atoms/issues/new?labels=brand-request"
         target="_blank"
         rel="noopener"
       >
@@ -142,7 +142,7 @@ const brandCount = new Set(getBrands().map((b) => b.slug)).size;
     (() => {
       const form = document.getElementById('request-form');
       if (!form) return;
-      const REPO = 'convergent-systems-co/branding-library';
+      const REPO = 'convergent-systems-co/brand-atoms';
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
