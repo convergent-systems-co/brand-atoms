@@ -60,9 +60,10 @@ const sampleVersion = sampleBrand?.version ?? '1.0.0';
         deviation.
       </li>
       <li>
-        <strong>Pin versions.</strong> Reference by exact version
-        (<code>{sampleSlug}@{sampleVersion}</code>) for reproducibility, or by
-        major (<code>{sampleSlug}@1</code>) to ride non-breaking updates.
+        <strong>Pin versions.</strong> Use the exact version
+        (<code>{sampleSlug}@{sampleVersion}</code>): published addresses have no
+        major-only form. Inside a <code>brand.yaml</code>, a reference to a
+        palette or font may name just the major version.
       </li>
     </ol>
 
@@ -80,7 +81,7 @@ const sampleVersion = sampleBrand?.version ?? '1.0.0';
       <pre><code>{`The user's brand is "${sampleSlug}@${sampleVersion}". Fetch
 https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/json/brand.json
 before generating. Honor every roles.colors mapping verbatim,
-respect every rules entry, and use references.fonts for type.`}</code></pre>
+respect every rules entry, and use the fonts array for type.`}</code></pre>
     </div>
   </section>
 
@@ -206,8 +207,8 @@ code { font-family: var(--font-mono); }`}</code></pre>
       <h3>iOS — Swift</h3>
       <p>
         Inside an <code>*.xcodeproj</code> directory, the CLI emits a
-        <code>Brand.swift</code> with <code>UIColor</code> extensions next to the
-        project.
+        <code>Brand.swift</code> with a <code>BrandAtoms</code> enum of
+        <code>UIColor</code> constants next to the project.
       </p>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">shell</code></div>
@@ -215,7 +216,7 @@ code { font-family: var(--font-mono); }`}</code></pre>
 brandatom brand {sampleSlug}@{sampleVersion} apply --format swift</code></pre>
       </div>
       <p class="recipe-note">
-        Or fetch directly:
+        Or fetch the site's SwiftUI <code>Color</code> export:
         <code>{`curl -o Brand.swift https://brand-atoms.com/dist/brands/${sampleSlug}/${sampleVersion}/swift/BrandTokens.swift`}</code>
       </p>
     </article>
@@ -314,19 +315,19 @@ brandatom brand {sampleSlug}@{sampleVersion} apply --format android</code></pre>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">shell</code></div>
         <pre><code>{`curl https://brand-atoms.com/dist/palettes/catppuccin-mocha/1.0.0/json/palette.json
-curl https://brand-atoms.com/dist/palettes/tailwind-v3/1.0.0/css/tokens.css`}</code></pre>
+curl https://brand-atoms.com/dist/palettes/tailwind-blue/1.0.0/css/tokens.css`}</code></pre>
       </div>
     </article>
 
     <article class="recipe">
       <h3>Apply a font — discover the CDN URL</h3>
       <p>
-        Fonts ship with resolved CDN URLs. Read the atom, drop the URL into a
-        <code>&lt;link&gt;</code> or <code>@font-face</code> block.
+        Each font atom names its source. Mirrored fonts also list
+        <code>cdnUrls</code> for a <code>@font-face</code> block.
       </p>
       <div class="code-block">
         <div class="code-head"><code class="code-lang">shell</code></div>
-        <pre><code>{`curl https://brand-atoms.com/dist/fonts/inter/1.0.0/json/font.json | jq .cdnUrl`}</code></pre>
+        <pre><code>{`curl https://brand-atoms.com/dist/fonts/inter/1.0.0/json/font.json | jq '.source, .cdnUrls'`}</code></pre>
       </div>
       <p class="recipe-note">
         Or browse <a href="/fonts">/fonts</a> and copy the URL from the detail
@@ -379,11 +380,6 @@ brandatom brands list --json | jq '.[].slug' # machine-readable</code></pre>
       </thead>
       <tbody>
         <tr>
-          <td><strong>YAML</strong></td>
-          <td><code>yaml/brand.yaml</code></td>
-          <td>Source-of-truth; human-editable; same as the repo.</td>
-        </tr>
-        <tr>
           <td><strong>JSON</strong></td>
           <td><code>json/brand.json</code></td>
           <td>AI agents, scripts, anything that parses JSON natively.</td>
@@ -416,7 +412,7 @@ brandatom brands list --json | jq '.[].slug' # machine-readable</code></pre>
         <tr>
           <td><strong>Swift</strong></td>
           <td><code>swift/BrandTokens.swift</code></td>
-          <td>Native iOS; emits <code>UIColor</code> extensions.</td>
+          <td>Native iOS; SwiftUI <code>Color</code> constants.</td>
         </tr>
         <tr>
           <td><strong>Kotlin</strong></td>

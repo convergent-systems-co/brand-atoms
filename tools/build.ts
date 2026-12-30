@@ -1,6 +1,7 @@
 #!/usr/bin/env tsx
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
+import { emitAtom } from './emitters/atoms.js';
 import { emitterMap, emitters } from './emitters/index.js';
 import { type AtomRecord, type FontAtomRecord, type PaletteAtomRecord, loadAll } from './loader.js';
 import { type ResolvedBrand, resolveBrand } from './resolver.js';
@@ -374,6 +375,19 @@ const main = (): void => {
   // Only when the build covers the whole encyclopedia (no --brand filter).
   // A filtered build doesn't have enough info to claim "this is the catalog."
   if (args.brandRefs.length === 0) {
+    // Every palette and font version gets its own files next to the brands'.
+    let atomFiles = 0;
+    for (const atom of atoms) {
+      const atomOutDir = join(outRoot, `${atom.kind}s`, atom.slug, atom.version);
+      for (const file of emitAtom(atom)) {
+        const fullPath = join(atomOutDir, file.path);
+        mkdirSync(dirname(fullPath), { recursive: true });
+        writeFileSync(fullPath, file.contents, 'utf8');
+        atomFiles++;
+      }
+    }
+    console.log(`✓ ${atoms.length} palette and font atom(s) → ${atomFiles} file(s)`);
+
     const index = buildCatalogIndex(resolvedBrands, atoms);
     const indexPath = join(outRoot, 'index.json');
     mkdirSync(dirname(indexPath), { recursive: true });

@@ -14,8 +14,10 @@ type Step = {
   run?: string;
   with?: Record<string, unknown>;
   'working-directory'?: string;
+  'continue-on-error'?: unknown;
 };
-type Workflow = { jobs?: Record<string, { steps?: Step[] }> };
+type Job = { steps?: Step[]; 'continue-on-error'?: unknown };
+type Workflow = { jobs?: Record<string, Job> };
 
 const DIR = join('.github', 'workflows');
 
@@ -36,7 +38,9 @@ const workflows = readdirSync(DIR)
   });
 
 // Matches "wrangler pages deploy" and pinned or floating "wrangler@x pages deploy".
-const deploys = (step: Step): boolean => /\bwrangler(@\S+)? pages deploy\b/.test(step.run ?? '');
+// The command may be continued over several lines with backslashes.
+const deploys = (step: Step): boolean =>
+  /\bwrangler(@\S+)?\s+pages\s+deploy\b/.test((step.run ?? '').replace(/\\\r?\n/g, ' '));
 
 const uses = (step: Step, action: string): boolean => step.uses?.startsWith(`${action}@`) ?? false;
 
@@ -115,6 +119,20 @@ test('jobs that deploy the site validate and test first', () => {
         .map((s) => (s.run ?? '').trim())
         .join('\n');
       for (const check of checks) assert.match(before, check, `${file}: before deploy`);
+    }
+  }
+});
+
+test('no check before a deploy may fail without stopping it', () => {
+  for (const { file, jobs } of workflows) {
+    for (const job of jobs) {
+      const steps = job.steps ?? [];
+      const deploy = steps.findIndex(deploys);
+      if (deploy === -1) continue;
+      for (const step of [job, ...steps.slice(0, deploy)]) {
+        const value = step['continue-on-error'];
+        assert.ok(value === undefined || value === false, `${file}: remove continue-on-error`);
+      }
     }
   }
 });

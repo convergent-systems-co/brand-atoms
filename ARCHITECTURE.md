@@ -16,7 +16,7 @@ brands/   ─references─→  palettes/  and  fonts/
 - **Font atom** — family + classification + weights + license + CDN URL, plus optional `variableAxes` for variable fonts. Stands alone. Lives at `fonts/<slug>/<semver>/atom.yaml`.
 - **Brand atom** — references one palette and a set of fonts by `slug@version`, adds semantic role overrides (`primary`, `identity`, `on-identity`, `accent`, …), attaches structured assets (logos, favicons), and declares typed constraints (`rules`). Lives at `brands/<slug>/<semver>/brand.yaml`.
 
-Atoms are addressable by `<slug>@<version>`. `slug@1` resolves to the latest 1.x; `slug@1.0.0` pins exactly. Semver is enforced.
+Atoms are addressable by `<slug>@<version>`. In a reference inside a YAML file, `slug@1` resolves to the latest 1.x and `slug@1.0.0` pins exactly; published `dist/` addresses use the full version. Semver is enforced.
 
 ## Schemas
 
