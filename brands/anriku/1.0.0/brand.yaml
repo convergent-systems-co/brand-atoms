@@ -1,0 +1,187 @@
+id: anriku
+version: 1.0.0
+name: Anriku
+description: >
+  Anriku is a remote-first Google Cloud consultancy based in the EU. Its site
+  pairs near-black teal ink on off-white with a bright cyan brand mark, teal
+  links and red calls to action, all set in Roboto.
+tags: [consultancy, cloud, devops, data, light, dark]
+provenance:
+  source: https://anriku.com/en
+  license: Proprietary — All Rights Reserved
+  attribution: >
+    Anriku, its wordmark and its symbol belong to Anriku Ventures OÜ.
+  importedDate: "2026-12-29"
+  notes: >
+    Derived from live site CSS at https://anriku.com/en on 2026-12-29;
+    published brand guide unavailable. The entry was requested on behalf of
+    the brand in issue 121 of this repository, where the brand's own contact
+    confirmed #4af4fd, #fd534a and #9afd49. The warning, error and success
+    roles are the closest colors the site ships; it has no amber.
+
+    Logo: assets/symbol.svg is https://anriku.com/favicon.svg, fetched
+    2026-12-29, with the same shape and color. Two wrappers are removed: a
+    style block that set "filter: none" on the page root, which would have
+    applied to any page the file is inlined into, and an outer svg element with no
+    viewBox, which made the symbol render clipped when scaled down. The path
+    and its viewBox are unchanged. The wordmark is not
+    included: the site draws it as live text ("Anrik" in Roboto and a "u" in
+    its own face, "Anriku Sans U"), so there is no SVG of it to take. See
+    NOTICE for rights.
+
+    Typography: the site self-hosts Roboto for headings and body
+    (--font-sans, computed font on https://anriku.com/en). "Anriku Sans U" is
+    part of the mark and is not in this library. Code falls back to system
+    fonts (--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace); liberation-mono-nerdfont is
+    the openly licensed member of that stack in this library.
+
+    Layout: spacing unit .25rem (--spacing). Radius .5rem on buttons
+    (--radius-lg), .85rem on cards (--radius-card), 1.15rem on panels
+    (--radius-panel) and 999px on pills (--radius-pill).
+
+    Light and dark: the site is light, with no prefers-color-scheme rules, and
+    has dark panels. The dark roles come from those panels.
+
+references:
+  palette: anriku@1.0.0
+  fonts:
+    heading: roboto@1
+    body: roboto@1
+    mono: liberation-mono-nerdfont@1
+
+roles:
+  colors:
+    identity: cyan-500
+    on-identity: ink
+    primary: teal
+    accent: red-600
+    accent-hover: red-700
+    on-accent: white
+    mark: cyan-500
+    success: green-750
+    warning: red-900
+    error: red-600
+    background-light: paper
+    background-dark: night
+    surface-light: surface
+    surface-dark: night-raised
+    text-primary-light: ink
+    text-primary-dark: frost
+    text-secondary-light: ink-body
+    text-secondary-dark: frost-soft
+    border-light: line
+    border-dark: teal
+  typography:
+    display: heading
+    prose: body
+    code: mono
+
+assets:
+  - id: mark
+    category: logo-mark
+    name: Anriku Symbol
+    description: >
+      The "u" with its arrow, in cyan on a transparent background. From
+      https://anriku.com/favicon.svg. Use it on dark backgrounds (14.8:1 on
+      #040a0c); on light ones it is only 1.3:1.
+    variants:
+      - id: svg
+        file: assets/symbol.svg
+        colorScheme: full-color
+        intendedMode: dark
+        format: svg
+        dimensions: { width: 1773, height: 1773 }
+  - id: favicon
+    category: favicon
+    name: Anriku Favicon
+    description: >
+      The same file, which the site serves as its favicon in light and dark
+      browser themes (https://anriku.com/favicon.svg).
+    variants:
+      - id: svg
+        file: assets/symbol.svg
+        colorScheme: full-color
+        format: svg
+        dimensions: { width: 1773, height: 1773 }
+
+rules:
+  - type: contrastRatio
+    target: roles.colors.text-primary
+    against: roles.colors.background
+    minRatio: 7
+    standard: WCAG-AAA
+    severity: error
+    rationale: >
+      https://anriku.com/en sets body text in --color-text #001617 on
+      --color-bg #fafafa (17.8:1). Its dark panels use #e3f8f9 on #040a0c
+      (18.1:1).
+
+  - type: contrastRatio
+    target: roles.colors.primary
+    against: roles.colors.background
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      Links on https://anriku.com/en use --color-brand-teal #006673, 6.4:1 on
+      #fafafa. On the dark background teal is only 3.0:1, so dark mode uses
+      cyan #4af4fd (14.8:1).
+
+  - type: colorChoice
+    target: typography.body.color.light
+    forbidden: [cyan-500, green-600, green-750]
+    severity: error
+    rationale: >
+      On #fafafa these reach only 1.3:1, 1.2:1 and 2.0:1. The site's CSS
+      (https://anriku.com/en) ships them for the mark, lines and success
+      states. On light backgrounds keep cyan for the mark and decoration, set
+      text in ink or teal, and never signal success by green alone.
+
+  - type: numericRange
+    target: ui.button.primary.fontSize
+    min: 18.66
+    unit: px
+    severity: error
+    rationale: >
+      White on the call-to-action red #fd534a is 3.2:1, below 4.5:1. It passes
+      only as large text (3:1), which for bold text starts at 18.66px. The
+      site's .btn-primary is bold at max(19px, 1.1875rem)
+      (https://anriku.com/en). For smaller text on red use ink (#001617,
+      5.8:1). On the darker hover red #df4941 white is 4.1:1.
+
+  - type: contextRestriction
+    target: roles.colors.accent
+    forbiddenContexts: [body-text, decoration]
+    severity: warning
+    rationale: >
+      The site's CSS names this red --color-cta and fills its booking and
+      contact buttons with it (https://anriku.com/en). As text on #fafafa it
+      is 3.1:1, so use it only for large text or non-text marks there.
+
+  - type: fontPairing
+    target: typography.heading
+    requires: typography.body
+    severity: recommendation
+    rationale: >
+      https://anriku.com/en sets both headings (weight 700 to 800) and body
+      (weight 400) in self-hosted Roboto.
+
+  - type: numericRange
+    target: ui.button.borderRadius
+    min: 8
+    max: 8
+    unit: px
+    severity: recommendation
+    rationale: >
+      The primary buttons on https://anriku.com/en compute to 8px
+      (--radius-lg .5rem). Cards use --radius-card .85rem.
+
+  - type: forbiddenTreatment
+    target: assets.mark
+    treatments: [recolored, redrawn, gradient-fill, stretched, rotated, on-busy-photo]
+    severity: error
+    rationale: >
+      Anriku publishes no logo guide, so this is the catalog's trademark
+      precaution: use the symbol as served at https://anriku.com/favicon.svg.
+      Do not rebuild the wordmark from these tokens; get it from Anriku.

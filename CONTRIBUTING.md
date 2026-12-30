@@ -76,6 +76,8 @@ Every non-Convergent-Systems brand atom uses `assets: []`. We do not redistribut
 
 Convergent-Systems-owned atoms (jmfe, jma-group, jm-lexus, set-finance, set-distributors, world-omni, toyota under SET, etc.) MAY ship assets where the principal authorizes it.
 
+A logo may also be included when the brand itself requests its entry and the repository owner approves.
+
 ## Adding a shell brand composition
 
 Path: `brands/shell/<slug>.yaml`. Slug is lowercase-hyphenated, starts with a letter. The fastest path to contribution: fork an existing shell brand (e.g., `brands/shell/nord.yaml`) and adapt it.
