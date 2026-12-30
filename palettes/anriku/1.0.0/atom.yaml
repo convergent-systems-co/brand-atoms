@@ -4,7 +4,7 @@ version: 1.0.0
 name: Anriku
 description: >
   The colors anriku.com ships: a bright cyan for the brand mark, a deep teal
-  for links, a red for calls to action and near-black teal ink on off-white,
+  for hover states, a red for calls to action and near-black teal ink on off-white,
   with the site's dark panel colors for dark mode.
 tags: [light, dark, consultancy, cloud]
 provenance:
@@ -19,9 +19,10 @@ provenance:
     colors. The entry was requested on behalf of the brand in issue 121 of
     this repository, where the brand's own contact confirmed #4af4fd, #fd534a
     and #9afd49. Where the CSS gives a plain hex and a color-mix() for the same
-    name, the plain hex is recorded, so a browser that supports color-mix()
-    can render a slightly different shade. The site has no dark theme; the
-    dark mode here reuses its dark panel colors.
+    name, the value here is the color computed from color-mix(), measured on
+    https://anriku.com/en in Chrome 159 on 2026-12-29; older browsers use the
+    plain fallback values. The site has no dark theme; the dark mode here
+    reuses its dark panel colors. The dark warning color is a judgement call.
 
 swatches:
   - id: cyan-500
@@ -30,11 +31,11 @@ swatches:
     description: CSS --brand-cyan-500. The "u" in the header wordmark and the favicon fill
   - id: cyan-50
     name: Brand Cyan 50
-    value: "#f1feff"
+    value: "#f4feff"
     description: CSS --brand-cyan-50. Faint cyan surface
   - id: cyan-800
     name: Brand Cyan 800
-    value: "#38b9c0"
+    value: "#30a9af"
     description: CSS --brand-cyan-800. Selection outline and diagram lines
   - id: red-600
     name: Brand Red 600
@@ -42,39 +43,41 @@ swatches:
     description: CSS --brand-red-600, used as --color-cta. Primary button fill
   - id: red-700
     name: Brand Red 700
-    value: "#df4941"
+    value: "#d6453d"
     description: CSS --brand-red-700, used as --color-cta-hover
   - id: red-900
     name: Brand Red 900
-    value: "#b13a34"
+    value: "#9d302a"
     description: CSS --brand-red-900. Text in the "broken" state of the problem diagrams
   - id: red-300
     name: Brand Red 300
-    value: "#fecbc9"
-    description: CSS --brand-red-300. Border in the "broken" state
+    value: "#ffd0c9"
+    description: >
+      CSS --brand-red-300, a border color in the "broken" state. Its use as
+      dark-mode warning text is a judgement call; the site ships no warning color
   - id: green-600
     name: Brand Green 600
     value: "#9afd49"
     description: CSS --brand-green-600
   - id: green-750
     name: Brand Green 750
-    value: "#7ac83a"
+    value: "#6fb933"
     description: CSS --brand-green-750, used as --color-success
   - id: teal
     name: Brand Teal
     value: "#006673"
-    description: The theme-color meta tag and CSS --theme-color (--color-brand-teal). Link color
+    description: The theme-color meta tag and CSS --theme-color (--color-brand-teal). Mainly the link hover color
   - id: ink
     name: Ink
     value: "#001617"
     description: CSS --color-text
   - id: ink-body
     name: Ink Body Muted
-    value: "#38494a"
+    value: "#2f4242"
     description: CSS --color-text-body-muted
   - id: ink-muted
     name: Ink Muted
-    value: "#596868"
+    value: "#4e5e5e"
     description: CSS --color-text-muted
   - id: paper
     name: Paper
@@ -83,14 +86,14 @@ swatches:
   - id: surface
     name: Surface
     value: "#f8f8f8"
-    description: CSS --color-surface-raised
+    description: CSS --color-surface
   - id: white
     name: White
     value: "#ffffff"
     description: CSS --color-surface-card
   - id: line
     name: Line
-    value: "#d9dcdc"
+    value: "#d3d7d8"
     description: CSS --color-border
   - id: night
     name: Night
@@ -106,11 +109,11 @@ swatches:
     description: Hover background of the dark pattern cards (#050e11f7), without its alpha
   - id: frost
     name: Frost
-    value: "#e3f8f9"
+    value: "#e9f8f9"
     description: CSS --color-text-inverse
   - id: frost-soft
     name: Frost Soft
-    value: "#cdf2f4"
+    value: "#d7f3f4"
     description: Card descriptions on the dark pattern cards
 
 modes:
