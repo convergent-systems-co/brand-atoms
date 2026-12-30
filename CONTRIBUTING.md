@@ -10,7 +10,7 @@ Every contribution is a typed YAML diff. The schema validates at build time; a b
 
 ## Local setup
 
-Requires Node 20+ and `pnpm` 9+.
+Requires Node 22.23.4 or later on 22.x, or Node 24+, and `pnpm` 9+.
 
 ```sh
 pnpm install
@@ -75,6 +75,8 @@ Required:
 Every non-Convergent-Systems brand atom uses `assets: []`. We do not redistribute third-party logos or marks. Consumers are expected to pull marks from the brand's official sources; the atom encodes the rules and tokens around the mark, not the mark itself. The atom citing a brand's trademark policy is the discipline; the atom shipping the mark is the defect.
 
 Convergent-Systems-owned atoms (jmfe, jma-group, jm-lexus, set-finance, set-distributors, world-omni, toyota under SET, etc.) MAY ship assets where the principal authorizes it.
+
+A logo may also be included when the brand itself requests its entry and the repository owner approves.
 
 ## Adding a shell brand composition
 

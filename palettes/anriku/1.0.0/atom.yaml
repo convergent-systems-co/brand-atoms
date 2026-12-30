@@ -1,0 +1,157 @@
+kind: palette
+id: anriku
+version: 1.0.0
+name: Anriku
+description: >
+  The colors anriku.com ships: a bright cyan for the brand mark, a deep teal
+  for hover states, a red for calls to action and near-black teal ink on off-white,
+  with the site's dark panel colors for dark mode.
+tags: [light, dark, consultancy, cloud]
+provenance:
+  source: https://anriku.com/en
+  license: Proprietary — All Rights Reserved
+  attribution: Anriku Ventures OÜ
+  importedDate: "2026-12-29"
+  notes: >
+    Derived from live site CSS at https://anriku.com/en on 2026-12-29;
+    published brand guide unavailable. The inline CSS of that page and
+    https://anriku.com/_astro/BaseLayout.Df8-3Uu-.css declare the same brand
+    colors. The entry was requested on behalf of the brand in issue 121 of
+    this repository, where the brand's own contact confirmed #4af4fd, #fd534a
+    and #9afd49. Where the CSS gives a plain hex and a color-mix() for the same
+    name, the value here is the color computed from color-mix(), measured on
+    https://anriku.com/en in Chrome 159 on 2026-12-29; older browsers use the
+    plain fallback values. The site has no dark theme; the dark mode here
+    reuses its dark panel colors. The dark warning color is a judgement call.
+    Some roles differ from the site so that text is readable; these are the
+    catalog's accessibility suggestions, listed in the brand's notes.
+
+swatches:
+  - id: cyan-500
+    name: Brand Cyan 500
+    value: "#4af4fd"
+    description: CSS --brand-cyan-500. The "u" in the header wordmark and the favicon fill
+  - id: cyan-50
+    name: Brand Cyan 50
+    value: "#f4feff"
+    description: CSS --brand-cyan-50. Faint cyan surface
+  - id: cyan-800
+    name: Brand Cyan 800
+    value: "#30a9af"
+    description: CSS --brand-cyan-800. Selection outline and diagram lines
+  - id: red-600
+    name: Brand Red 600
+    value: "#fd534a"
+    description: CSS --brand-red-600, used as --color-cta. Primary button fill
+  - id: red-700
+    name: Brand Red 700
+    value: "#d6453d"
+    description: CSS --brand-red-700, the site's button hover fill (--color-cta-hover). Not used by a role
+  - id: red-900
+    name: Brand Red 900
+    value: "#9d302a"
+    description: CSS --brand-red-900. Text in the "broken" state of the problem diagrams; warning and error text on light backgrounds
+  - id: red-300
+    name: Brand Red 300
+    value: "#ffd0c9"
+    description: >
+      CSS --brand-red-300, a border color in the "broken" state. Used here as the
+      button hover fill, and as dark-mode warning text, which is a judgement call; the site ships no warning color
+  - id: green-600
+    name: Brand Green 600
+    value: "#9afd49"
+    description: CSS --brand-green-600
+  - id: green-750
+    name: Brand Green 750
+    value: "#6fb933"
+    description: CSS --brand-green-750, used as --color-success
+  - id: teal
+    name: Brand Teal
+    value: "#006673"
+    description: The theme-color meta tag and CSS --theme-color (--color-brand-teal). Mainly the link hover color
+  - id: ink
+    name: Ink
+    value: "#001617"
+    description: CSS --color-text. Also the text on red and cyan fills
+  - id: ink-body
+    name: Ink Body Muted
+    value: "#2f4242"
+    description: CSS --color-text-body-muted
+  - id: ink-muted
+    name: Ink Muted
+    value: "#4e5e5e"
+    description: CSS --color-text-muted
+  - id: paper
+    name: Paper
+    value: "#fafafa"
+    description: CSS --neutral-0, used as --color-bg
+  - id: surface
+    name: Surface
+    value: "#f8f8f8"
+    description: CSS --color-surface
+  - id: white
+    name: White
+    value: "#ffffff"
+    description: CSS --color-surface-card
+  - id: line
+    name: Line
+    value: "#d3d7d8"
+    description: CSS --color-border
+  - id: night
+    name: Night
+    value: "#040a0c"
+    description: CSS --color-surface-inverse (#040a0cf5), without its alpha
+  - id: night-raised
+    name: Night Raised
+    value: "#040c0f"
+    description: CSS --color-surface-inverse-raised (#040c0ff5), without its alpha
+  - id: night-hover
+    name: Night Hover
+    value: "#050e11"
+    description: Hover background of the dark pattern cards (#050e11f7), without its alpha
+  - id: frost
+    name: Frost
+    value: "#e9f8f9"
+    description: CSS --color-text-inverse
+  - id: frost-soft
+    name: Frost Soft
+    value: "#d7f3f4"
+    description: Card descriptions on the dark pattern cards
+
+modes:
+  light:
+    roles:
+      background: paper
+      surface: surface
+      surface-elevated: white
+      text-primary: ink
+      text-secondary: ink-body
+      text-tertiary: ink-muted
+      primary: teal
+      accent: red-600
+      accent-hover: red-300
+      on-accent: ink
+      on-primary: white
+      mark: cyan-500
+      success: teal
+      warning: red-900
+      error: red-900
+      border: line
+  dark:
+    roles:
+      background: night
+      surface: night-raised
+      surface-elevated: night-hover
+      text-primary: frost
+      text-secondary: frost-soft
+      text-tertiary: frost-soft
+      primary: cyan-500
+      accent: red-600
+      accent-hover: red-300
+      on-accent: ink
+      on-primary: ink
+      mark: cyan-500
+      success: green-750
+      warning: red-300
+      error: red-600
+      border: teal
