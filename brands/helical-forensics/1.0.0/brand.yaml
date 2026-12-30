@@ -1,0 +1,152 @@
+id: helical-forensics
+version: 1.0.0
+name: Helical Forensics
+description: >
+  Brand for Helical Forensics, built from what a DNA lab looks at: the strand,
+  the stains and the profile. Quiet, precise and easy to read.
+tags: [light, dark, forensics, science, dna, documentation]
+provenance:
+  source: https://helicalforensics.com
+  license: proprietary
+  attribution: Helical Forensics
+  importedDate: "2026-12-29"
+  notes: >
+    Proposed identity, December 2026, made for the company's documentation site
+    by its architect. The company has not confirmed it yet. The colors were
+    chosen for this brand and are not taken from an existing website;
+    helicalforensics.com had no site when this was written. All rights to the
+    name and logo are reserved; see NOTICE.
+
+references:
+  palette: helical-forensics@1.0.0
+  fonts:
+    heading: atkinson-hyperlegible-next@1.0.0
+    body: atkinson-hyperlegible-next@1.0.0
+    mono: atkinson-hyperlegible-mono@1.0.0
+
+roles:
+  colors:
+    identity: stain-green
+    on-identity: white
+    primary: stain-green
+    primary-hover: ink
+    accent: stain-red
+    mark: stain-red
+    success: stain-green
+    warning: caution
+    error: stain-red
+    background-light: white
+    background-dark: deep
+    surface-light: wash
+    surface-dark: deep-wash
+    text-primary-light: ink
+    text-primary-dark: mist
+    text-secondary-light: ink-soft
+    text-secondary-dark: mist-soft
+    border-light: rule
+    border-dark: deep-rule
+  typography:
+    display: heading
+    prose: body
+    code: mono
+
+assets:
+  - id: mark
+    category: logo-mark
+    name: Helical Forensics Mark
+    description: An H whose crossbar is one turn of a DNA strand.
+    variants:
+      - id: svg
+        file: assets/mark.svg
+        colorScheme: full-color
+        intendedMode: light
+        format: svg
+        dimensions: { width: 64, height: 64 }
+      - id: reversed
+        file: assets/mark-reversed.svg
+        colorScheme: light-on-dark
+        intendedMode: dark
+        format: svg
+        dimensions: { width: 64, height: 64 }
+      - id: one-ink
+        file: assets/mark-one-ink.svg
+        colorScheme: monochrome-dark
+        intendedMode: light
+        format: svg
+        dimensions: { width: 64, height: 64 }
+  - id: logo
+    category: logo
+    name: Helical Forensics Logo
+    description: The mark with the name on one line. The letters are drawn for this logo.
+    variants:
+      - id: svg
+        file: assets/logo.svg
+        colorScheme: full-color
+        intendedMode: light
+        format: svg
+        dimensions: { width: 571.5, height: 64 }
+      - id: reversed
+        file: assets/logo-reversed.svg
+        colorScheme: light-on-dark
+        intendedMode: dark
+        format: svg
+        dimensions: { width: 571.5, height: 64 }
+  - id: logo-stacked
+    category: logo
+    name: Helical Forensics Stacked Logo
+    description: The mark with the name on two lines, for narrow spaces.
+    variants:
+      - id: svg
+        file: assets/logo-stacked.svg
+        colorScheme: full-color
+        intendedMode: light
+        format: svg
+        dimensions: { width: 397, height: 110 }
+      - id: reversed
+        file: assets/logo-reversed-stacked.svg
+        colorScheme: light-on-dark
+        intendedMode: dark
+        format: svg
+        dimensions: { width: 397, height: 110 }
+  - id: favicon
+    category: favicon
+    name: Helical Forensics Favicon
+    description: The reversed mark on stain green, for browser tabs and apps.
+    variants:
+      - id: svg
+        file: assets/app-icon.svg
+        colorScheme: full-color
+        format: svg
+        dimensions: { width: 64, height: 64 }
+
+rules:
+  - type: contrastRatio
+    target: roles.colors.text-primary
+    against: roles.colors.background
+    minRatio: 7
+    standard: WCAG-AAA
+    severity: error
+    rationale: Evidence and commands must be read without mistakes.
+  - type: contrastRatio
+    target: roles.colors.primary
+    against: roles.colors.background
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: Links use the brand green at text size.
+  - type: forbiddenTreatment
+    target: assets.logo
+    treatments: [recolored, gradient-fill, drop-shadow, stretched, rotated, on-busy-photo]
+    severity: error
+    rationale: The crossing green and red strands are the idea of the mark.
+  - type: contextRestriction
+    target: roles.colors.accent
+    forbiddenContexts: [decoration]
+    severity: error
+    rationale: Red marks the one thing to look at now, such as the section being read.
+  - type: accessibilityRequirement
+    target: ui.warnings
+    standard: WCAG-A
+    criterion: "1.4.1"
+    severity: error
+    rationale: A warning always says so in words. Nothing depends on color alone.

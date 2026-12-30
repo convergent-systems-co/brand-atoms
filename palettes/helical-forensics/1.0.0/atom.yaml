@@ -1,0 +1,118 @@
+kind: palette
+id: helical-forensics
+version: 1.0.0
+name: Helical Forensics
+description: >
+  A green and a red taken from two stains used in forensic biology,
+  picroindigocarmine and nuclear fast red, on white or deep green.
+tags: [light, dark, forensics, science, dna]
+provenance:
+  source: https://helicalforensics.com
+  license: proprietary
+  attribution: Helical Forensics
+  importedDate: "2026-12-29"
+  notes: Original palette made for this brand, not taken from an existing website.
+
+swatches:
+  - id: white
+    name: White
+    value: "#ffffff"
+    description: Page background in light mode
+  - id: wash
+    name: Wash
+    value: "#e6f0ec"
+    description: Navigation, code blocks and table headings in light mode
+  - id: rule
+    name: Rule
+    value: "#b9cfc7"
+    description: Dividers and table lines in light mode
+  - id: ink
+    name: Ink
+    value: "#10302b"
+    description: Text in light mode, and the logo lettering
+  - id: ink-soft
+    name: Ink Soft
+    value: "#46625b"
+    description: Secondary text in light mode
+  - id: stain-green
+    name: Stain Green
+    value: "#00594c"
+    description: The brand green. Named after picroindigocarmine, a stain used in forensic biology
+  - id: stain-red
+    name: Stain Red
+    value: "#c0264d"
+    description: The second strand of the logo, and the one thing to look at now. Named after nuclear fast red
+  - id: caution
+    name: Caution
+    value: "#7a4f00"
+    description: Warning text in light mode
+  - id: caution-wash
+    name: Caution Wash
+    value: "#fdf1d3"
+    description: Warning background in light mode
+  - id: deep
+    name: Deep
+    value: "#0c211e"
+    description: Page background in dark mode
+  - id: deep-wash
+    name: Deep Wash
+    value: "#16342f"
+    description: Navigation, code blocks and table headings in dark mode
+  - id: deep-rule
+    name: Deep Rule
+    value: "#2f554d"
+    description: Dividers and table lines in dark mode
+  - id: mist
+    name: Mist
+    value: "#e9f3ef"
+    description: Text in dark mode
+  - id: mist-soft
+    name: Mist Soft
+    value: "#a9c4bb"
+    description: Secondary text in dark mode
+  - id: stain-green-light
+    name: Stain Green Light
+    value: "#6fd0ba"
+    description: The brand green in dark mode
+  - id: stain-red-light
+    name: Stain Red Light
+    value: "#ff9db2"
+    description: The red in dark mode and in the reversed logo
+  - id: caution-light
+    name: Caution Light
+    value: "#f0c169"
+    description: Warning text in dark mode
+
+modes:
+  light:
+    roles:
+      background: white
+      surface: wash
+      surface-elevated: white
+      text-primary: ink
+      text-secondary: ink-soft
+      text-tertiary: ink-soft
+      primary: stain-green
+      primary-hover: ink
+      accent: stain-red
+      mark: stain-red
+      success: stain-green
+      warning: caution
+      error: stain-red
+      border: rule
+  dark:
+    roles:
+      background: deep
+      surface: deep-wash
+      surface-elevated: deep-wash
+      text-primary: mist
+      text-secondary: mist-soft
+      text-tertiary: mist-soft
+      primary: stain-green-light
+      primary-hover: mist
+      accent: stain-red-light
+      mark: stain-red-light
+      success: stain-green-light
+      warning: caution-light
+      error: stain-red-light
+      border: deep-rule
