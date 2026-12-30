@@ -10,7 +10,7 @@ Every contribution is a typed YAML diff. The schema validates at build time; a b
 
 ## Local setup
 
-Requires Node 20+ and `pnpm` 9+.
+Requires Node 22.23.4 or later on 22.x, or Node 24+, and `pnpm` 9+.
 
 ```sh
 pnpm install
