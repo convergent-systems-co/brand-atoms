@@ -22,7 +22,7 @@ By cataloging the primitives, `brand-atoms` turns this domain from opaque-and-ep
 
 ### Compositions: `brands`
 
-A brand composition assembles palette + font + glyph sets with semantic role mappings (`primary`, `cta`, `heading`) and structured assets (logos, favicons, og-images). A new sub-type `brands/shell/` extends a general brand with prompt segments, separators, and shell-specific role bindings — consumed by aish.
+A brand composition assembles palette + font + glyph sets with semantic role mappings (`primary`, `cta`, `heading`) and structured assets (logos, favicons, og-images). A new sub-type `brands/shell/` extends a general brand with prompt segments, separators, and shell-specific role bindings. These were written for aish, which now loads its themes from [theme-atoms.com](https://theme-atoms.com/themes/index.json).
 
 ### Rule types
 
@@ -33,16 +33,17 @@ A brand composition assembles palette + font + glyph sets with semantic role map
 
 ## Runtime consumers
 
-- **aish** — v0.2 — Shell theming via the `brands/shell/` extension. Atomic theme swap, pre-compiled ANSI escape sequences, nanosecond render path.
-- **olympus** — Future — overlay theming for governance panels and TUI surfaces.
+- **theme-atoms** — takes its themes from here: brand-atoms is the source for themes, and theme-atoms holds the compiled styling that Olympus and aish use.
+- **aish** — not a direct consumer. It loads its themes from theme-atoms.com (checked 2026-12-29).
+- **olympus** — Future — overlay theming for governance panels and TUI surfaces, through theme-atoms.
 
 ## Status & priority
 
-**Current status:** `existing` — 236 palettes, 225 fonts, 151 brands
+**Current status:** `existing` — 238 palettes, 230 fonts, 148 brands, 10 shell brands
 
 **Priority tier:** Tier 1 — Already exists with runtime pull
 
-**Trigger / activation condition:** Already active. aish v0.2 will be the first runtime to consume the new `brands/shell/` extension.
+**Trigger / activation condition:** Already active.
 
 ## Roadmap *(Generated — milestone shapes mirror aish's roadmap pattern; revise as actual work begins)*
 
@@ -50,17 +51,18 @@ A brand composition assembles palette + font + glyph sets with semantic role map
 
 **Goal:** Spec and ship the `brands/shell/` schema. Migrate 10 curated shell brands.
 
-**Success criterion:** aish v0.2 successfully renders 10 themes with sub-50ms theme switch.
+**Success criterion:** aish v0.2 successfully renders 10 themes with sub-50ms theme switch. Met on 2026-12-29 with the themes published on theme-atoms.com ([#38](https://github.com/convergent-systems-co/brand-atoms/issues/38)).
 
 **Kill criterion:** Spec churn forces aish v0.2 to ship its own theming — indicates the catalog can't keep pace with a runtime.
 
 **Work:**
 
-- [ ] PR `brands/shell/` schema to atoms-spec
-- [ ] Migrate 3 existing brands (nord, dracula, gruvbox) to shell extensions
-- [ ] Add 7 new curated shell brands (powerline, minimal, classic variants)
-- [ ] Validate against aish v0.2 theme loader
-- [ ] Publish signed exports per atoms-spec
+- [x] PR `brands/shell/` schema to atoms-spec ([#35](https://github.com/convergent-systems-co/brand-atoms/issues/35))
+- [x] Migrate 3 existing brands (nord, dracula, gruvbox) to shell extensions ([#36](https://github.com/convergent-systems-co/brand-atoms/issues/36))
+- [x] Add 7 new curated shell brands (powerline, minimal, classic variants) ([#37](https://github.com/convergent-systems-co/brand-atoms/issues/37))
+- [x] Validate against aish v0.2 theme loader ([#38](https://github.com/convergent-systems-co/brand-atoms/issues/38)). aish loads its themes from theme-atoms.com; the remaining integration work is [theme-atoms#7](https://github.com/convergent-systems-co/theme-atoms/issues/7).
+
+Publishing signed exports moved to v1.0.
 
 ### v0.2 — Adoption & expansion
 
@@ -68,13 +70,18 @@ A brand composition assembles palette + font + glyph sets with semantic role map
 
 **Work:**
 
-- [ ] Bootstrap CONTRIBUTING.md with shell brand template
-- [ ] Add 25 community-contributed brands
-- [ ] Olympus integration scoping
+- [x] Bootstrap CONTRIBUTING.md with shell brand template ([#41](https://github.com/convergent-systems-co/brand-atoms/issues/41))
+- [x] Olympus integration scoping ([#43](https://github.com/convergent-systems-co/brand-atoms/issues/43)): brand-atoms is the source for themes, and theme-atoms holds what Olympus and aish use.
+
+"Add 25 community-contributed brands" ([#42](https://github.com/convergent-systems-co/brand-atoms/issues/42)) was replaced by [theme-atoms#12](https://github.com/convergent-systems-co/theme-atoms/issues/12), because shell themes now live in theme-atoms. General brand requests are still welcome here.
 
 ### v1.0 — Operational
 
-**Goal:** Olympus consumes Brand Atoms for overlay theming.
+**Goal:** Olympus consumes Brand Atoms for overlay theming ([#44](https://github.com/convergent-systems-co/brand-atoms/issues/44)).
+
+**Work:**
+
+- [ ] Publish signed exports per atoms-spec ([#39](https://github.com/convergent-systems-co/brand-atoms/issues/39)). Blocked: key-atoms has no signing keys yet.
 
 ## Concrete atom example *(Generated — illustrative, not seed content)*
 
