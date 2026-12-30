@@ -29,7 +29,7 @@
     "@types/react-dom": "^19.0.2",
     "happy-dom": "^20.8.9",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.0",
+    "vitest": "^4.1.11",
     "wrangler": "^4.0.0"
   }
 }
