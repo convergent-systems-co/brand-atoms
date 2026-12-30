@@ -35,6 +35,9 @@ const workflows = readdirSync(DIR)
     return { file, raw, jobs, steps: jobs.flatMap((j) => j.steps ?? []) };
   });
 
+// Matches "wrangler pages deploy" and pinned or floating "wrangler@x pages deploy".
+const deploys = (step: Step): boolean => /\bwrangler(@\S+)? pages deploy\b/.test(step.run ?? '');
+
 const uses = (step: Step, action: string): boolean => step.uses?.startsWith(`${action}@`) ?? false;
 
 const scripts = (dir: string): Record<string, string> =>
@@ -89,9 +92,29 @@ test('Node versions can satisfy engines', () => {
 test('jobs that deploy the site check out LFS files', () => {
   for (const { file, jobs } of workflows) {
     for (const { steps = [] } of jobs) {
-      if (!steps.some((s) => /wrangler pages deploy/.test(s.run ?? ''))) continue;
+      if (!steps.some(deploys)) continue;
       const checkout = steps.find((s) => uses(s, 'actions/checkout'));
       assert.equal(checkout?.with?.lfs, true, `${file}: checkout needs lfs: true`);
+    }
+  }
+});
+
+test('jobs that deploy the site validate and test first', () => {
+  const checks = [
+    /^pnpm validate$/m,
+    /^pnpm test$/m,
+    /^cd web && pnpm test$/m,
+    /^cd web && pnpm check$/m,
+  ];
+  for (const { file, jobs } of workflows) {
+    for (const { steps = [] } of jobs) {
+      const deploy = steps.findIndex(deploys);
+      if (deploy === -1) continue;
+      const before = steps
+        .slice(0, deploy)
+        .map((s) => (s.run ?? '').trim())
+        .join('\n');
+      for (const check of checks) assert.match(before, check, `${file}: before deploy`);
     }
   }
 });

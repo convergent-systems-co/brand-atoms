@@ -24,6 +24,7 @@ jobs:
           lfs: true
 
       - uses: pnpm/action-setup@v6
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -33,6 +34,19 @@ jobs:
       - name: install
         working-directory: web
         run: pnpm install --frozen-lockfile
+
+      # A tag can point at any commit, so check it before it reaches production.
+      - name: Validate library
+        run: pnpm validate
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Run web tests
+        run: cd web && pnpm test
+
+      - name: Type check web
+        run: cd web && pnpm check
 
       - name: build
         working-directory: web

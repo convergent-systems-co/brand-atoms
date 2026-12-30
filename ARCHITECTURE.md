@@ -80,48 +80,27 @@ The emitter contract: take a `ResolvedBrand`, return `{path, content}`. Stateles
 - `web/public/dist/` — symlinked to the root `dist/` so atoms are served at `brand-atoms.com/dist/...` matching the documented HTTP-fetch paths.
 - `web/public/_redirects` — Cloudflare Pages redirects (e.g., `/instructions → /install 308`).
 
-## CLI (`src/brandatom/`)
+## CLI (removed)
 
-Go binary, distributed via Homebrew (`convergent-systems-co/homebrew-tap`) and Scoop (`convergent-systems-co/scoop-bucket`).
-
-```
-src/brandatom/
-├── cmd/brandatom/main.go      # entry point; dispatches subcommands
-├── internal/list/             # `brands list`, `palettes list`, `fonts list` + specimens
-├── internal/apply/            # `brand <slug>@<v> apply` — project-shape detection + emitters
-├── internal/client/           # HTTP client against brand-atoms.com/dist/
-└── internal/config/           # ANSI, --no-color, base-url override
-```
-
-The `apply` subcommand inspects the current directory and chooses an emitter:
-
-| Detected                              | Emitter                                                            |
-| ------------------------------------- | ------------------------------------------------------------------ |
-| `tailwind.config.{js,ts,mjs,cjs}`     | Inject a `brandatom:` color block into `theme.extend.colors`       |
-| `*.xcodeproj`                         | Write a `Brand.swift` next to the project with `UIColor` constants |
-| `app/src/main/AndroidManifest.xml`    | Write `app/src/main/res/values/brand-atoms.xml`                    |
-| `package.json` / top-level HTML / CSS | Write `brand-atoms.css` with custom-property tokens                |
-
-The CLI's HTTP client fetches resolved atoms from the same `dist/` URLs documented on `/install` — there is no second API. The CLI is a convenience wrapper over the same endpoint humans curl.
+The `brandatom` Go CLI is no longer in this repository; its source was removed in `e94166a`. The released v0.1.x binaries remain on GitHub. Nothing here builds or publishes new ones.
 
 ## CI / deploy
 
-Three workflows under `.github/workflows/`:
+The workflows that validate and ship, under `.github/workflows/`:
 
-- **`validate`** — runs on every push and PR to `main`. `pnpm install --frozen-lockfile`, `pnpm validate`, `pnpm lint`, `pnpm test`.
+- **`validate`** — runs on every push and PR to `main`. `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm validate`, `pnpm test`.
 - **`deploy`** — runs on push to `main`. Validates, builds the catalog (`pnpm build`), builds the Astro site (`cd web && pnpm build`), pushes to Cloudflare Pages via `wrangler pages deploy`. Auto-deploy means a merged PR is in production in roughly a minute.
-- **`brandatom-release`** — runs on tag push (`brandatom-v*`). Cross-compiles the CLI for Linux/macOS/Windows × amd64/arm64, cuts a GitHub release with binaries + checksums, publishes the rendered Homebrew formula and Scoop manifest to their taps (when `PACKAGE_PUBLISH_TOKEN` is set).
+- **`release`** — runs on tag push (`v*`). Validates, tests and type checks, builds the site, deploys it to Cloudflare Pages and creates the GitHub release.
 
 All workflows force JavaScript-based actions onto Node 24 via `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true` at workflow-env level, ahead of the 2026-06-02 Node 20 deprecation on GitHub Actions runners. The job runtime stays on Node 22.
 
 ## Distribution
 
-The catalog ships through four channels, each with its own latency and rebuild story:
+The catalog ships through three channels, each with its own latency and rebuild story:
 
 1. **`dist/` over HTTPS** at `brand-atoms.com/dist/...` — fastest update path (one deploy = ~60s to global edge via Cloudflare).
-2. **`brandatom` CLI** via Homebrew / Scoop — released on demand by pushing a `brandatom-v*` tag. Consumers `brew upgrade brandatom` to get a new version.
-3. **GitHub repo** as the source-of-truth, for anyone who wants to vendor the YAML directly.
-4. **Catalog index** at `dist/index.json` — the discovery endpoint; lists every atom with version, slug, identity color, and key counts.
+2. **GitHub repo** as the source-of-truth, for anyone who wants to vendor the YAML directly.
+3. **Catalog index** at `dist/index.json` — the discovery endpoint; lists every atom with version, slug, identity color, and key counts.
 
 ## Roles and modes — the role map you'll see in atoms
 
