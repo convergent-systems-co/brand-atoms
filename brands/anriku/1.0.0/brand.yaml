@@ -165,11 +165,9 @@ rules:
       contact buttons with it (https://anriku.com/en). As text on #fafafa it
       is 3.1:1, so use it only for large text or non-text marks there.
 
-  - type: contrastRatio
+  - type: contextRestriction
     target: roles.colors.error
-    against: roles.colors.background-light
-    minRatio: 4.5
-    standard: WCAG-AA
+    forbiddenContexts: [small-text-on-light]
     severity: error
     rationale: >
       The error role is the button red #fd534a from https://anriku.com/en,
