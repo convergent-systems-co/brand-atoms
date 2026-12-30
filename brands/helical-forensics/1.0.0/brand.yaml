@@ -13,7 +13,8 @@ provenance:
   notes: >
     First version of an original identity, December 2026. The colors were chosen
     for this brand and are not taken from an existing website; helicalforensics.com
-    had no site when this was written. The logo is not included here.
+    had no site when this was written. The logo is included
+    at the request of the project owner.
 
 references:
   palette: helical-forensics@1.0.0
@@ -48,7 +49,73 @@ roles:
     prose: body
     code: mono
 
-assets: []
+assets:
+  - id: mark
+    category: logo-mark
+    name: Helical Forensics Mark
+    description: An H whose crossbar is one turn of a DNA strand.
+    variants:
+      - id: svg
+        file: assets/mark.svg
+        colorScheme: full-color
+        intendedMode: light
+        format: svg
+        dimensions: { width: 64, height: 64 }
+      - id: reversed
+        file: assets/mark-reversed.svg
+        colorScheme: light-on-dark
+        intendedMode: dark
+        format: svg
+        dimensions: { width: 64, height: 64 }
+      - id: one-ink
+        file: assets/mark-one-ink.svg
+        colorScheme: monochrome-dark
+        format: svg
+        dimensions: { width: 64, height: 64 }
+  - id: logo
+    category: logo
+    name: Helical Forensics Logo
+    description: The mark with the name on one line. The letters are drawn for this logo.
+    variants:
+      - id: svg
+        file: assets/logo.svg
+        colorScheme: full-color
+        intendedMode: light
+        format: svg
+        dimensions: { width: 571.5, height: 64 }
+      - id: reversed
+        file: assets/logo-reversed.svg
+        colorScheme: light-on-dark
+        intendedMode: dark
+        format: svg
+        dimensions: { width: 571.5, height: 64 }
+  - id: logo-stacked
+    category: logo
+    name: Helical Forensics Stacked Logo
+    description: The mark with the name on two lines, for narrow spaces.
+    variants:
+      - id: svg
+        file: assets/logo-stacked.svg
+        colorScheme: full-color
+        intendedMode: light
+        format: svg
+        dimensions: { width: 397, height: 110 }
+      - id: reversed
+        file: assets/logo-reversed-stacked.svg
+        colorScheme: light-on-dark
+        intendedMode: dark
+        format: svg
+        dimensions: { width: 397, height: 110 }
+  - id: favicon
+    category: favicon
+    name: Helical Forensics Favicon
+    description: The reversed mark on stain green, for browser tabs and apps.
+    variants:
+      - id: svg
+        file: assets/app-icon.svg
+        colorScheme: full-color
+        format: svg
+        dimensions: { width: 64, height: 64 }
 
 rules:
   - type: contrastRatio
