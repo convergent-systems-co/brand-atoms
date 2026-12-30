@@ -1,0 +1,83 @@
+id: helical-forensics
+version: 1.0.0
+name: Helical Forensics
+description: >
+  Brand for Helical Forensics, built from what a DNA lab looks at: the strand,
+  the stains and the profile. Quiet, precise and easy to read.
+tags: [light, dark, forensics, science, dna, documentation]
+provenance:
+  source: https://helicalforensics.com
+  license: proprietary
+  attribution: Helical Forensics
+  importedDate: "2026-12-29"
+  notes: >
+    First version of an original identity, December 2026. The colors were chosen
+    for this brand and are not taken from an existing website; helicalforensics.com
+    had no site when this was written. The logo is not included here.
+
+references:
+  palette: helical-forensics@1.0.0
+  fonts:
+    heading: atkinson-hyperlegible-next@1.0.0
+    body: atkinson-hyperlegible-next@1.0.0
+    mono: atkinson-hyperlegible-mono@1.0.0
+
+roles:
+  colors:
+    identity: stain-green
+    on-identity: white
+    primary: stain-green
+    primary-hover: ink
+    accent: stain-red
+    mark: stain-red
+    success: stain-green
+    warning: caution
+    error: stain-red
+    background-light: white
+    background-dark: deep
+    surface-light: wash
+    surface-dark: deep-wash
+    text-primary-light: ink
+    text-primary-dark: mist
+    text-secondary-light: ink-soft
+    text-secondary-dark: mist-soft
+    border-light: rule
+    border-dark: deep-rule
+  typography:
+    display: heading
+    prose: body
+    code: mono
+
+assets: []
+
+rules:
+  - type: contrastRatio
+    target: roles.colors.text-primary
+    against: roles.colors.background
+    minRatio: 7
+    standard: WCAG-AAA
+    severity: error
+    rationale: Evidence and commands must be read without mistakes.
+  - type: contrastRatio
+    target: roles.colors.primary
+    against: roles.colors.background
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: Links and section peaks use the brand green, at text size.
+  - type: forbiddenTreatment
+    target: assets.logo
+    treatments: [recolored, gradient-fill, drop-shadow, stretched, rotated, on-busy-photo]
+    severity: error
+    rationale: The crossing green and red strands are the idea of the mark.
+  - type: contextRestriction
+    target: roles.colors.accent
+    forbiddenContexts: [decoration]
+    severity: error
+    rationale: Red marks the one thing to look at now, such as the section being read.
+  - type: accessibilityRequirement
+    target: ui.warnings
+    standard: WCAG-A
+    criterion: "1.4.1"
+    severity: error
+    rationale: A warning always says so in words. Nothing depends on color alone.
