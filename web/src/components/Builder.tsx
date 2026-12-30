@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type JSX, useEffect, useMemo, useState } from 'react';
 import { strToU8, zipSync } from 'fflate';
 import { emitters } from '../../../tools/emitters/index.js';
 import {
@@ -20,8 +20,9 @@ import {
 const EMPTY_CATALOG: AtomCatalog = { palettes: [], fonts: [] };
 
 const triggerDownload = (filename: string, contents: Uint8Array | string, mime: string): void => {
+  // Copy binary input so the view is backed by a plain ArrayBuffer, as BlobPart requires.
   const bytes =
-    typeof contents === 'string' ? new TextEncoder().encode(contents) : contents;
+    typeof contents === 'string' ? new TextEncoder().encode(contents) : new Uint8Array(contents);
   const blob = new Blob([bytes], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

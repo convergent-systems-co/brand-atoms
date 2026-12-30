@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import type { ResolvedBrand } from '../lib/encyclopedia.js';
 
 export type PreviewProps = {

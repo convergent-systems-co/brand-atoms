@@ -28,7 +28,9 @@ jobs:
       - name: typecheck (astro check)
         working-directory: web
         run: pnpm run check
-        continue-on-error: true
+      - name: test (vitest)
+        working-directory: web
+        run: pnpm run test
 
   build:
     runs-on: ubuntu-latest
