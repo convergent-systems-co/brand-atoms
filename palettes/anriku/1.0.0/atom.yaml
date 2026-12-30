@@ -23,6 +23,8 @@ provenance:
     https://anriku.com/en in Chrome 159 on 2026-12-29; older browsers use the
     plain fallback values. The site has no dark theme; the dark mode here
     reuses its dark panel colors. The dark warning color is a judgement call.
+    Some roles differ from the site so that text is readable; these are the
+    catalog's accessibility suggestions, listed in the brand's notes.
 
 swatches:
   - id: cyan-500
@@ -44,17 +46,17 @@ swatches:
   - id: red-700
     name: Brand Red 700
     value: "#d6453d"
-    description: CSS --brand-red-700, used as --color-cta-hover
+    description: CSS --brand-red-700, the site's button hover fill (--color-cta-hover). Not used by a role
   - id: red-900
     name: Brand Red 900
     value: "#9d302a"
-    description: CSS --brand-red-900. Text in the "broken" state of the problem diagrams
+    description: CSS --brand-red-900. Text in the "broken" state of the problem diagrams; warning and error text on light backgrounds
   - id: red-300
     name: Brand Red 300
     value: "#ffd0c9"
     description: >
-      CSS --brand-red-300, a border color in the "broken" state. Its use as
-      dark-mode warning text is a judgement call; the site ships no warning color
+      CSS --brand-red-300, a border color in the "broken" state. Used here as the
+      button hover fill, and as dark-mode warning text, which is a judgement call; the site ships no warning color
   - id: green-600
     name: Brand Green 600
     value: "#9afd49"
@@ -70,7 +72,7 @@ swatches:
   - id: ink
     name: Ink
     value: "#001617"
-    description: CSS --color-text
+    description: CSS --color-text. Also the text on red and cyan fills
   - id: ink-body
     name: Ink Body Muted
     value: "#2f4242"
@@ -127,12 +129,13 @@ modes:
       text-tertiary: ink-muted
       primary: teal
       accent: red-600
-      accent-hover: red-700
-      on-accent: white
+      accent-hover: red-300
+      on-accent: ink
+      on-primary: white
       mark: cyan-500
-      success: green-750
+      success: teal
       warning: red-900
-      error: red-600
+      error: red-900
       border: line
   dark:
     roles:
@@ -144,8 +147,9 @@ modes:
       text-tertiary: frost-soft
       primary: cyan-500
       accent: red-600
-      accent-hover: red-700
-      on-accent: white
+      accent-hover: red-300
+      on-accent: ink
+      on-primary: ink
       mark: cyan-500
       success: green-750
       warning: red-300

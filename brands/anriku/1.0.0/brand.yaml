@@ -4,7 +4,8 @@ name: Anriku
 description: >
   Anriku is a remote-first Google Cloud consultancy based in the EU. Its site
   pairs near-black teal ink on off-white with a bright cyan brand mark, teal
-  hover states and red calls to action, all set in Roboto.
+  hover states and red calls to action, all set in Roboto. Some role colors are
+  the catalog's readable alternatives to what the site ships today.
 tags: [consultancy, cloud, devops, data, light, dark]
 provenance:
   source: https://anriku.com/en
@@ -16,12 +17,35 @@ provenance:
     Derived from live site CSS at https://anriku.com/en on 2026-12-29;
     published brand guide unavailable. The entry was requested on behalf of
     the brand in issue 121 of this repository, where the brand's own contact
-    confirmed #4af4fd, #fd534a and #9afd49. The warning, error and success
-    roles are the closest colors the site ships; it has no amber, and the dark
-    warning color (a border color from the site's "broken" state) is a
-    judgement call. Where the CSS uses color-mix() with a plain fallback, the
-    palette records the computed color measured in Chrome 159 on 2026-12-29;
-    older browsers use the fallback values.
+    confirmed #4af4fd, #fd534a and #9afd49. Where the CSS uses color-mix() with
+    a plain fallback, the palette records the computed color measured in Chrome
+    159 on 2026-12-29; older browsers use the fallback values. All three
+    confirmed colors stay as swatches; cyan remains the mark and red the accent.
+
+    Accessibility suggestions. These roles differ from what anriku.com ships
+    today. They are the catalog's suggestions for readable text, not the
+    brand's own choice.
+
+    Text on the red button (on-accent), both modes: white #ffffff (3.2:1)
+    becomes ink #001617 (5.8:1).
+
+    Button hover fill (accent-hover), both modes: red-700 #d6453d (white text
+    4.4:1; ink would be 4.2:1) becomes red-300 #ffd0c9 (ink
+    13.4:1).
+
+    Error text, light mode: red-600 #fd534a (3.1:1 on #fafafa) becomes
+    red-900 #9d302a (7.0:1).
+
+    Success text, light mode: green-750 #6fb933 (2.3:1 on #fafafa)
+    becomes teal #006673 (6.4:1). Green-750 stays the dark-mode success color
+    (8.2:1 on #040a0c) and can mark icons and lines on dark backgrounds.
+
+    The site has no amber, so warning is red-900 in light mode, the same color
+    as error; in dark mode it is red-300, a border color from the site's
+    "broken" state. Both are judgement calls.
+
+    In roles.colors the unsuffixed names are the light-mode values; names
+    ending in -dark are for dark backgrounds.
 
     Logo: assets/symbol.svg is https://anriku.com/favicon.svg, fetched
     2026-12-29, with the same shape and color. Two wrappers are removed: a
@@ -59,13 +83,19 @@ roles:
     identity: cyan-500
     on-identity: ink
     primary: teal
+    primary-dark: cyan-500
+    on-primary: white
+    on-primary-dark: ink
     accent: red-600
-    accent-hover: red-700
-    on-accent: white
+    accent-hover: red-300
+    on-accent: ink
     mark: cyan-500
-    success: green-750
+    success: teal
+    success-dark: green-750
     warning: red-900
-    error: red-600
+    warning-dark: red-300
+    error: red-900
+    error-dark: red-600
     background-light: paper
     background-dark: night
     surface-light: surface
@@ -111,69 +141,205 @@ assets:
 
 rules:
   - type: contrastRatio
-    target: roles.colors.text-primary
-    against: roles.colors.background
+    target: roles.colors.text-primary-light
+    against: roles.colors.background-light
     minRatio: 7
     standard: WCAG-AAA
     severity: error
     rationale: >
-      https://anriku.com/en sets body text in --color-text #001617 on
-      --color-bg #fafafa (17.8:1). Its dark panels use #e9f8f9 on #040a0c
-      (18.3:1).
+      ink #001617 on paper #fafafa is 17.9:1. The site uses this pair
+      for body text on https://anriku.com/en.
 
   - type: contrastRatio
-    target: roles.colors.primary
-    against: roles.colors.background
+    target: roles.colors.text-secondary-light
+    against: roles.colors.background-light
     minRatio: 4.5
     standard: WCAG-AA
     severity: error
     rationale: >
-      On https://anriku.com/en links at rest are ink (white on buttons, pale
-      on dark panels); --color-brand-teal #006673 is mainly the hover color
-      (.link-brand-hover). It is primary here and reaches 6.4:1 on #fafafa.
-      On the dark background teal is only 3.0:1, so dark mode uses cyan
-      #4af4fd (14.8:1).
+      ink-body #2f4242 on paper #fafafa is 10.2:1.
 
-  - type: colorChoice
-    target: typography.body.color.light
-    forbidden: [cyan-500, green-600, green-750]
+  - type: contrastRatio
+    target: roles.colors.text-primary-dark
+    against: roles.colors.background-dark
+    minRatio: 7
+    standard: WCAG-AAA
     severity: error
     rationale: >
-      On #fafafa these reach only 1.3:1, 1.2:1 and 2.3:1. The site's CSS
-      (https://anriku.com/en) ships them for the mark, lines and success
-      states. On light backgrounds keep cyan for the mark and decoration, set
-      text in ink or teal, and never signal success by green alone.
+      frost #e9f8f9 on night #040a0c is 18.3:1. The site uses this pair
+      for body text on https://anriku.com/en.
 
-  - type: numericRange
-    target: ui.button.primary.fontSize
-    min: 18.66
-    unit: px
+  - type: contrastRatio
+    target: roles.colors.text-secondary-dark
+    against: roles.colors.background-dark
+    minRatio: 4.5
+    standard: WCAG-AA
     severity: error
     rationale: >
-      White on the call-to-action red #fd534a is 3.2:1, below 4.5:1. It passes
-      only as large text (3:1), which for bold text starts at 18.66px. The
-      site's .btn-primary is bold at max(19px, 1.1875rem)
-      (https://anriku.com/en). For smaller text on red use ink (#001617,
-      5.8:1). On the darker hover red #d6453d white is 4.4:1.
+      frost-soft #d7f3f4 on night #040a0c is 17.1:1.
+
+  - type: contrastRatio
+    target: roles.colors.primary
+    against: roles.colors.background-light
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      teal #006673 on paper #fafafa is 6.4:1. Use primary for primary
+      text in light mode.
+
+  - type: contrastRatio
+    target: roles.colors.success
+    against: roles.colors.background-light
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      teal #006673 on paper #fafafa is 6.4:1. Use success for success
+      text in light mode.
+
+  - type: contrastRatio
+    target: roles.colors.warning
+    against: roles.colors.background-light
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      red-900 #9d302a on paper #fafafa is 7.0:1. Use warning for warning
+      text in light mode.
+
+  - type: contrastRatio
+    target: roles.colors.error
+    against: roles.colors.background-light
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      red-900 #9d302a on paper #fafafa is 7.0:1. Use error for error
+      text in light mode.
+
+  - type: contrastRatio
+    target: roles.colors.primary-dark
+    against: roles.colors.background-dark
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      cyan-500 #4af4fd on night #040a0c is 14.8:1. Use primary-dark for
+      primary text in dark mode.
+
+  - type: contrastRatio
+    target: roles.colors.success-dark
+    against: roles.colors.background-dark
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      green-750 #6fb933 on night #040a0c is 8.2:1. Use success-dark for
+      success text in dark mode.
+
+  - type: contrastRatio
+    target: roles.colors.warning-dark
+    against: roles.colors.background-dark
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      red-300 #ffd0c9 on night #040a0c is 14.3:1. Use warning-dark for
+      warning text in dark mode.
+
+  - type: contrastRatio
+    target: roles.colors.error-dark
+    against: roles.colors.background-dark
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      red-600 #fd534a on night #040a0c is 6.2:1. Use error-dark for
+      error text in dark mode.
+
+  - type: contrastRatio
+    target: roles.colors.on-accent
+    against: roles.colors.accent
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      ink #001617 on red-600 #fd534a is 5.8:1. Button labels of any size
+      use this pair, in both modes. The site uses white, which is 3.2:1.
+
+  - type: contrastRatio
+    target: roles.colors.on-accent
+    against: roles.colors.accent-hover
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      ink #001617 on red-300 #ffd0c9 is 13.4:1. This is the hover state
+      of the same button.
+
+  - type: contrastRatio
+    target: roles.colors.on-primary
+    against: roles.colors.primary
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      white #ffffff on teal #006673 is 6.7:1.
+
+  - type: contrastRatio
+    target: roles.colors.on-primary-dark
+    against: roles.colors.primary-dark
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      ink #001617 on cyan-500 #4af4fd is 13.9:1.
+
+  - type: contrastRatio
+    target: roles.colors.on-identity
+    against: roles.colors.identity
+    minRatio: 4.5
+    standard: WCAG-AA
+    severity: error
+    rationale: >
+      ink #001617 on cyan-500 #4af4fd is 13.9:1.
+
+  - type: accessibilityRequirement
+    target: ui.status
+    standard: WCAG-A
+    criterion: "1.4.1"
+    severity: error
+    rationale: >
+      Every success, warning and error message carries an icon or a word such
+      as "Error" as well as color. In light mode warning and error are the same
+      red-900, and success is the same teal as links.
+
+  - type: accessibilityRequirement
+    target: ui.links
+    standard: WCAG-A
+    criterion: "1.4.1"
+    severity: error
+    rationale: >
+      Underline links inside text. Teal differs from ink body text by less than
+      3:1, so color alone does not show a link.
 
   - type: contextRestriction
     target: roles.colors.accent
-    forbiddenContexts: [body-text, decoration]
-    severity: warning
-    rationale: >
-      The site's CSS names this red --color-cta and fills its booking and
-      contact buttons with it (https://anriku.com/en). As text on #fafafa it
-      is 3.1:1, so use it only for large text or non-text marks there.
-
-  - type: contextRestriction
-    target: roles.colors.error
-    forbiddenContexts: [small-text-on-light]
+    forbiddenContexts: [text-on-light]
     severity: error
     rationale: >
-      The error role is the button red #fd534a from https://anriku.com/en,
-      only 3.1:1 on #fafafa. Do not set small error text in it on light
-      backgrounds: write the message in ink (#001617) and use the red for an
-      icon or border, or for large text.
+      The accent red is a fill, with on-accent ink on it (5.8:1). As text on
+      #fafafa it is only 3.1:1; write error text in roles.colors.error.
+
+  - type: colorChoice
+    target: typography.body.color.light
+    forbidden: [cyan-500, green-600, green-750, red-600]
+    severity: error
+    rationale: >
+      For text on light backgrounds use ink, ink-body, teal or red-900. These
+      four reach only 1.3:1, 1.2:1, 2.3:1 and 3.1:1 on #fafafa; keep them
+      for the mark, fills, icons and lines.
 
   - type: fontPairing
     target: typography.heading
