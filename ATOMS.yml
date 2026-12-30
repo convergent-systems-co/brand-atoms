@@ -17,7 +17,6 @@ atom_types:
 composition_type: brands
 composition_dir: brands
 runtime_consumers:
-  - aish
   - olympus
 lifecycle:
   current: draft
