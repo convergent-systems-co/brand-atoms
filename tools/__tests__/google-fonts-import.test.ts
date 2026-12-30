@@ -15,11 +15,11 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { Font } from '../schemas/font.js';
+import { fileURLToPath } from 'node:url';
 import {
+  type ParsedMetadata,
   buildAtom,
   buildGoogleCssUrl,
   classifyFont,
@@ -28,8 +28,8 @@ import {
   extractMetadata,
   parseProtoText,
   sortStyles,
-  type ParsedMetadata,
 } from '../imports/google-fonts.js';
+import { Font } from '../schemas/font.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const FIXTURES = join(__dirname, 'fixtures', 'google-fonts');
@@ -220,7 +220,7 @@ test('buildAtom: slab-serif override applies and adds slab tag', () => {
     slug: 'fake-slab',
     licenseDir: 'ofl',
     classificationOverride: 'slab-serif',
-    extraTags: .slab,
+    extraTags: ['slab'],
   });
   assert.equal(atom.classification, 'slab-serif');
   const tags = atom.tags as string[];

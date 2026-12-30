@@ -166,12 +166,8 @@ export function buildCatppuccinPalette(
   if (!flavorMeta) throw new Error(`unreachable: unknown flavor ${flavorKey}`);
 
   const description = flavor.dark
-    ? `Catppuccin ${flavorMeta.display} - a soothing dark pastel theme. ` +
-      'Native dark mode; the light mode role map is a sensible inversion that ' +
-      'preserves accent identity (mauve = primary, etc.).'
-    : `Catppuccin ${flavorMeta.display} - the light flavor in the Catppuccin family. ` +
-      'Native light mode; the dark mode role map is a sensible inversion that ' +
-      'preserves accent identity (mauve = primary, etc.).';
+    ? `Catppuccin ${flavorMeta.display} - a soothing dark pastel theme. Native dark mode; the light mode role map is a sensible inversion that preserves accent identity (mauve = primary, etc.).`
+    : `Catppuccin ${flavorMeta.display} - the light flavor in the Catppuccin family. Native light mode; the dark mode role map is a sensible inversion that preserves accent identity (mauve = primary, etc.).`;
 
   return {
     kind: 'palette',
@@ -204,7 +200,9 @@ export function buildCatppuccinPalette(
 const OUT_PATH = (repoRoot: string, slug: string): string =>
   join(repoRoot, `palettes/${slug}/1.0.0/atom.yaml`);
 
-export async function importCatppuccin(repoRoot: string = process.cwd()): Promise<
+export async function importCatppuccin(
+  repoRoot: string = process.cwd(),
+): Promise<
   Array<{ flavor: ColorName | string; filePath: string; swatchCount: number; changed: boolean }>
 > {
   const src = await fetchJson<CatppuccinJson>(SOURCE_URL);

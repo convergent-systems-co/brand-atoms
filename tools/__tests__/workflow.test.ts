@@ -14,7 +14,7 @@ import { parse as parseYaml } from 'yaml';
 const REPO_ROOT = process.cwd();
 const WORKFLOW_PATH = join(REPO_ROOT, '.github', 'workflows', 'deploy.yml');
 const ACCOUNT_ID = 'e1fe0f0ce8ff18da4edc118372c30022';
-const SECRET_NAME = 'CLOUDFLARE_API_TOKEN';
+const SECRET_NAME = 'CLOUDFLARE_ACCOUNT_TOKEN';
 const PROJECT_NAME = 'brand-atoms';
 
 type Step = {
@@ -76,7 +76,7 @@ assert.ok(
 );
 pass('on.push.branches includes main');
 
-// ─── Workflow-level env: account ID + token alias ─────────────────────
+// ─── Workflow-level env: account ID ─────────────────────
 const wfEnv = wf.env ?? {};
 assert.equal(
   wfEnv.CLOUDFLARE_ACCOUNT_ID,
@@ -85,18 +85,15 @@ assert.equal(
 );
 pass('workflow-level CLOUDFLARE_ACCOUNT_ID is set to the correct account');
 
-assert.ok(
-  typeof wfEnv.CLOUDFLARE_API_TOKEN === 'string' &&
-    wfEnv.CLOUDFLARE_API_TOKEN.includes(`secrets.${SECRET_NAME}`),
-  `workflow env.CLOUDFLARE_API_TOKEN must alias \${{ secrets.${SECRET_NAME} }}`,
-);
-pass(`CLOUDFLARE_API_TOKEN aliases secrets.${SECRET_NAME}`);
+// The token goes only to the steps that need it, never to the whole workflow.
+assert.equal(wfEnv.CLOUDFLARE_API_TOKEN, undefined, 'the token must not be workflow-level env');
+pass('the token is not exposed to every step');
 
 // Make sure we DON'T accidentally reference a secret named CLOUDFLARE_API_TOKEN
 const rawFile = readFileSync(WORKFLOW_PATH, 'utf8');
 assert.ok(
   !/secrets\.CLOUDFLARE_API_TOKEN\b/.test(rawFile),
-  'workflow must not reference secrets.CLOUDFLARE_API_TOKEN (use CLOUDFLARE_API_TOKEN)',
+  'workflow must not reference secrets.CLOUDFLARE_API_TOKEN (use CLOUDFLARE_ACCOUNT_TOKEN)',
 );
 pass('no references to secrets.CLOUDFLARE_API_TOKEN');
 
@@ -219,10 +216,9 @@ for (const s of steps) {
 pass('no step uses continue-on-error: true or if: false');
 
 // ─── Missing-secret guard ─────────────────────────────────────────────
-// Either an explicit guard step that fails on empty CLOUDFLARE_API_TOKEN with
+// Either an explicit guard step that fails on an empty token with
 // the required URL message, OR a secret-presence assertion via env.
-const settingsUrl =
-  'https://github.com/convergent-systems-co/branding-library/settings/secrets/actions';
+const settingsUrl = 'https://github.com/convergent-systems-co/brand-atoms/settings/secrets/actions';
 const guard = findStep(
   steps,
   (s) =>

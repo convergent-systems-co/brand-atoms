@@ -93,8 +93,8 @@ export function parseTailwindColors(source: string): Record<string, FamilyColors
   }
   // Also extract black + white.
   const bw: FamilyColors = {};
-  const blackM = source.match(/^  black:\s*'(#[0-9a-fA-F]{3,8})'/m);
-  const whiteM = source.match(/^  white:\s*'(#[0-9a-fA-F]{3,8})'/m);
+  const blackM = source.match(/^ {2}black:\s*'(#[0-9a-fA-F]{3,8})'/m);
+  const whiteM = source.match(/^ {2}white:\s*'(#[0-9a-fA-F]{3,8})'/m);
   if (!blackM || !whiteM) {
     throw new Error('tailwind source: missing black/white');
   }
@@ -221,9 +221,7 @@ const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
   importTailwind()
     .then(({ filePath, swatchCount, changed }) => {
-      console.log(
-        `${changed ? 'wrote' : 'unchanged'}: ${filePath} (${swatchCount} swatches)`,
-      );
+      console.log(`${changed ? 'wrote' : 'unchanged'}: ${filePath} (${swatchCount} swatches)`);
     })
     .catch((err) => {
       console.error(err);

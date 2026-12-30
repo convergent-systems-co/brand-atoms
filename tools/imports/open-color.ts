@@ -71,9 +71,7 @@ export function buildOpenColorPalette(src: OpenColorJson): PaletteData {
       throw new Error(`open-color: hue "${hue}" missing or not an array`);
     }
     if (arr.length !== SHADE_COUNT) {
-      throw new Error(
-        `open-color: hue "${hue}" has ${arr.length} shades, expected ${SHADE_COUNT}`,
-      );
+      throw new Error(`open-color: hue "${hue}" has ${arr.length} shades, expected ${SHADE_COUNT}`);
     }
     for (let i = 0; i < arr.length; i++) {
       const hex = normalizeHex(arr[i]);
@@ -166,9 +164,7 @@ const isMain = import.meta.url === `file://${process.argv[1]}`;
 if (isMain) {
   importOpenColor()
     .then(({ filePath, swatchCount, changed }) => {
-      console.log(
-        `${changed ? 'wrote' : 'unchanged'}: ${filePath} (${swatchCount} swatches)`,
-      );
+      console.log(`${changed ? 'wrote' : 'unchanged'}: ${filePath} (${swatchCount} swatches)`);
     })
     .catch((err) => {
       console.error(err);

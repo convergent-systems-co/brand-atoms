@@ -120,7 +120,8 @@ export function paletteToYaml(p: PaletteData): string {
     const o = reorder(s as unknown as Record<string, unknown>, SWATCH_ORDER);
     // Drop empty aliases -- keeps YAML minimal and stable.
     if (Array.isArray(o.aliases) && (o.aliases as unknown[]).length === 0) {
-      delete o.aliases;
+      const { aliases: _empty, ...rest } = o;
+      return rest;
     }
     return o;
   });

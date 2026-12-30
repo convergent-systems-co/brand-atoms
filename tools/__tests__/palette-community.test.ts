@@ -149,7 +149,11 @@ test('id matches folder slug and version matches folder version', () => {
   for (const p of allPalettes) {
     const parsed = Palette.safeParse(p.raw);
     if (!parsed.success) continue;
-    assert.equal(parsed.data.id, p.slug, `${p.filePath} id "${parsed.data.id}" != folder "${p.slug}"`);
+    assert.equal(
+      parsed.data.id,
+      p.slug,
+      `${p.filePath} id "${parsed.data.id}" != folder "${p.slug}"`,
+    );
     assert.equal(
       parsed.data.version,
       p.version,
@@ -170,10 +174,7 @@ test('Community palettes (Wave 2) ship with real provenance and dual-mode roles'
     // Provenance must exist with source URL + license.
     const prov = parsed.data.provenance;
     assert.ok(prov, `${p.slug}: provenance is required for community palettes`);
-    assert.ok(
-      prov?.source && prov.source.length > 0,
-      `${p.slug}: provenance.source is required`,
-    );
+    assert.ok(prov?.source && prov.source.length > 0, `${p.slug}: provenance.source is required`);
     assert.ok(
       prov?.license && prov.license.length > 0,
       `${p.slug}: provenance.license is required`,
