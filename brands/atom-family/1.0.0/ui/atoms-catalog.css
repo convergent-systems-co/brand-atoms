@@ -4,7 +4,7 @@
  * Do not edit inline — update in brand-atoms and bump the version.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
 /* ── Base ─────────────────────────────────────────────────────────── */
 
@@ -12,7 +12,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   background: var(--color-role-background, #07090f);
@@ -39,7 +40,7 @@ a:hover {
 code {
   font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   background: var(--color-role-surface-elevated, #11182c);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.15em 0.45em;
   border-radius: 3px;
   font-size: 0.875em;
@@ -48,7 +49,7 @@ code {
 pre {
   font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   background: var(--color-role-surface, #0b1020);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 6px;
   padding: 1.25rem;
   overflow-x: auto;
@@ -81,7 +82,7 @@ pre code {
   top: 0;
   height: 100vh;
   padding: 32px 24px;
-  border-left: 1px solid rgba(255,255,255,0.08);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -166,7 +167,7 @@ pre code {
 .aside-meta {
   margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .meta-link {
@@ -218,7 +219,8 @@ pre code {
 }
 
 @keyframes af-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -243,7 +245,7 @@ pre code {
 .badge {
   display: inline-block;
   background: var(--color-role-surface-elevated, #11182c);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 3px;
   padding: 0.2em 0.6em;
   font-size: 0.75rem;
@@ -251,19 +253,19 @@ pre code {
   color: var(--color-role-text-secondary, #a4adbf);
 }
 .badge.draft {
-  border-color: rgba(244,199,94,0.3);
+  border-color: rgba(244, 199, 94, 0.3);
   color: var(--color-role-accent, #f4c75e);
 }
 .badge.published {
-  border-color: rgba(92,214,255,0.3);
+  border-color: rgba(92, 214, 255, 0.3);
   color: var(--color-role-primary, #5cd6ff);
 }
 .badge.adopted {
-  border-color: rgba(92,214,255,0.4);
+  border-color: rgba(92, 214, 255, 0.4);
   color: var(--color-role-primary-hover, #8de4ff);
 }
 .badge.historic {
-  border-color: rgba(255,255,255,0.08);
+  border-color: rgba(255, 255, 255, 0.08);
   color: var(--color-role-text-tertiary, #7d8699);
 }
 
@@ -285,7 +287,7 @@ pre code {
 .meta-table td {
   padding: 0.4rem 0;
   vertical-align: top;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .meta-table tr:last-child td {
   border-bottom: none;
@@ -303,7 +305,10 @@ pre code {
 .prose {
   color: var(--color-role-text-primary, #eef1f7);
 }
-.prose h1, .prose h2, .prose h3, .prose h4 {
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 2rem 0 0.75rem;
@@ -314,7 +319,7 @@ pre code {
 }
 .prose h2 {
   font-size: 1.25rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: 0.4rem;
 }
 .prose h3 {
@@ -323,7 +328,8 @@ pre code {
 .prose p {
   margin: 0 0 1rem;
 }
-.prose ul, .prose ol {
+.prose ul,
+.prose ol {
   padding-left: 1.5rem;
   margin: 0 0 1rem;
 }
@@ -353,7 +359,7 @@ pre code {
   background: var(--color-role-surface-elevated, #11182c);
   padding: 0.5rem 0.75rem;
   text-align: left;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: var(--color-role-text-tertiary, #7d8699);
   font-weight: 600;
   font-size: 0.75rem;
@@ -362,7 +368,7 @@ pre code {
 }
 .prose td {
   padding: 0.5rem 0.75rem;
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ── Responsive ───────────────────────────────────────────────────── */
@@ -375,7 +381,7 @@ pre code {
     position: static;
     height: auto;
     border-left: none;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     flex-direction: row;
     align-items: center;
     padding: 16px 24px;

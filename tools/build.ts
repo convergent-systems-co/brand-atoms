@@ -348,7 +348,7 @@ const main = (): void => {
 
     // Copy static subdirectories (assets/, ui/) from the brand source directory.
     const brandSourceDir = wantedBrands.find(
-      (b) => b.slug === resolved.id && b.version === resolved.version
+      (b) => b.slug === resolved.id && b.version === resolved.version,
     )?.versionDir;
 
     if (brandSourceDir) {

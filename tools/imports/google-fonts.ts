@@ -160,7 +160,7 @@ export const parseProtoText = (text: string): RawBlock => {
   const stack: RawBlock[] = [root];
   const lines = text.split(/\r?\n/);
 
-  for (let rawLine of lines) {
+  for (const rawLine of lines) {
     const line = rawLine.trim();
     if (line === '' || line.startsWith('#')) continue;
 
@@ -212,7 +212,6 @@ export const parseProtoText = (text: string): RawBlock => {
       const top = stack[stack.length - 1];
       if (!top) throw new Error('Internal: empty stack');
       top.scalars[key] = val;
-      continue;
     }
 
     // Unknown line shape — ignore (forward-compatible with new fields).
@@ -226,17 +225,16 @@ export const parseProtoText = (text: string): RawBlock => {
 
 /** Build a `ParsedMetadata` from the raw shallow tree. */
 export const extractMetadata = (root: RawBlock): ParsedMetadata => {
-  const name = String(root.scalars['name'] ?? '');
-  const designer = String(root.scalars['designer'] ?? '');
-  const license = String(root.scalars['license'] ?? '');
-  const category = String(root.scalars['category'] ?? '');
-  const dateAdded = String(root.scalars['date_added'] ?? '');
+  const name = String(root.scalars.name ?? '');
+  const designer = String(root.scalars.designer ?? '');
+  const license = String(root.scalars.license ?? '');
+  const category = String(root.scalars.category ?? '');
+  const dateAdded = String(root.scalars.date_added ?? '');
 
-  const subsetsList = (root.scalars['subsets__list'] as unknown as string[] | undefined) ?? [];
-  const singleSubset = root.scalars['subsets'];
-  const subsets = subsetsList.length > 0
-    ? subsetsList
-    : (typeof singleSubset === 'string' ? [singleSubset] : []);
+  const subsetsList = (root.scalars.subsets__list as unknown as string[] | undefined) ?? [];
+  const singleSubset = root.scalars.subsets;
+  const subsets =
+    subsetsList.length > 0 ? subsetsList : typeof singleSubset === 'string' ? [singleSubset] : [];
 
   const fonts: MetadataFontEntry[] = [];
   const axes: MetadataAxis[] = [];
@@ -244,20 +242,20 @@ export const extractMetadata = (root: RawBlock): ParsedMetadata => {
   for (const { key, block } of root.children) {
     if (key === 'fonts') {
       const entry: MetadataFontEntry = {
-        name: String(block.scalars['name'] ?? ''),
-        style: (block.scalars['style'] === 'italic' ? 'italic' : 'normal') as FontStyleKind,
-        weight: Number(block.scalars['weight'] ?? 400),
-        filename: String(block.scalars['filename'] ?? ''),
-        postScriptName: String(block.scalars['post_script_name'] ?? ''),
-        fullName: String(block.scalars['full_name'] ?? ''),
-        copyright: String(block.scalars['copyright'] ?? ''),
+        name: String(block.scalars.name ?? ''),
+        style: (block.scalars.style === 'italic' ? 'italic' : 'normal') as FontStyleKind,
+        weight: Number(block.scalars.weight ?? 400),
+        filename: String(block.scalars.filename ?? ''),
+        postScriptName: String(block.scalars.post_script_name ?? ''),
+        fullName: String(block.scalars.full_name ?? ''),
+        copyright: String(block.scalars.copyright ?? ''),
       };
       fonts.push(entry);
     } else if (key === 'axes') {
       axes.push({
-        tag: String(block.scalars['tag'] ?? ''),
-        minValue: Number(block.scalars['min_value'] ?? 0),
-        maxValue: Number(block.scalars['max_value'] ?? 0),
+        tag: String(block.scalars.tag ?? ''),
+        minValue: Number(block.scalars.min_value ?? 0),
+        maxValue: Number(block.scalars.max_value ?? 0),
       });
     }
   }
@@ -270,10 +268,7 @@ export const extractMetadata = (root: RawBlock): ParsedMetadata => {
 // =============================================================================
 
 /** Maps METADATA `category` + optional override to atom classification. */
-export const classifyFont = (
-  category: string,
-  override?: Classification,
-): Classification => {
+export const classifyFont = (category: string, override?: Classification): Classification => {
   if (override) return override;
   const mapped = CATEGORY_TO_CLASSIFICATION[category];
   if (!mapped) {
@@ -493,10 +488,7 @@ export const emitYaml = (atom: Record<string, unknown>): string => {
 
 const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
-export const fetchWithRetry = async (
-  url: string,
-  retries = 3,
-): Promise<string | null> => {
+export const fetchWithRetry = async (url: string, retries = 3): Promise<string | null> => {
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(url);
@@ -505,7 +497,9 @@ export const fetchWithRetry = async (
       return await res.text();
     } catch (err) {
       if (attempt === retries) {
-        throw new Error(`Fetch failed after ${retries + 1} attempts: ${url}: ${(err as Error).message}`);
+        throw new Error(
+          `Fetch failed after ${retries + 1} attempts: ${url}: ${(err as Error).message}`,
+        );
       }
       await sleep(250 * 2 ** attempt);
     }
@@ -579,7 +573,7 @@ export const importFonts = async (
           if (prev === yamlText) {
             result.imported.push({
               slug: slugForDisk,
-              classification: (atom['classification'] as Classification),
+              classification: atom.classification as Classification,
               licenseDir: fetched.licenseDir,
             });
             continue;
@@ -589,7 +583,7 @@ export const importFonts = async (
       }
       result.imported.push({
         slug: slugForDisk,
-        classification: (atom['classification'] as Classification),
+        classification: atom.classification as Classification,
         licenseDir: fetched.licenseDir,
       });
     } catch (err) {

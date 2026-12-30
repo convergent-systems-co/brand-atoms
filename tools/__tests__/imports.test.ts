@@ -17,20 +17,18 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { describe, test } from 'node:test';
 import { parse as parseYaml } from 'yaml';
-import { Palette } from '../schemas/index.js';
 import { normalizeHex, paletteToYaml } from '../imports/_shared.js';
-import { buildTailwindPalette, parseTailwindColors } from '../imports/tailwind.ts';
-import { buildOpenColorPalette } from '../imports/open-color.ts';
 import { buildCatppuccinPalette } from '../imports/catppuccin.ts';
+import { buildOpenColorPalette } from '../imports/open-color.ts';
+import { buildTailwindPalette, parseTailwindColors } from '../imports/tailwind.ts';
+import { Palette } from '../schemas/index.js';
 
 const REPO_ROOT = resolve(import.meta.dirname ?? __dirname, '..', '..');
 
 function loadAtom(rel: string): unknown {
   const path = join(REPO_ROOT, rel);
   if (!existsSync(path)) {
-    throw new Error(
-      `expected atom not found at ${rel} - run the importers before running tests`,
-    );
+    throw new Error(`expected atom not found at ${rel} - run the importers before running tests`);
   }
   return parseYaml(readFileSync(path, 'utf8'));
 }
@@ -62,13 +60,32 @@ describe('Tailwind importer', () => {
   test('parseTailwindColors extracts all 22 families + black + white', () => {
     // Minimal synthetic source that matches the real file's shape.
     const fake = [
-      "export default {",
+      'export default {',
       "  black: '#000',",
       "  white: '#fff',",
       ...[
-        'slate', 'gray', 'zinc', 'neutral', 'stone', 'red', 'orange', 'amber', 'yellow',
-        'lime', 'green', 'emerald', 'teal', 'cyan', 'sky', 'blue', 'indigo', 'violet',
-        'purple', 'fuchsia', 'pink', 'rose',
+        'slate',
+        'gray',
+        'zinc',
+        'neutral',
+        'stone',
+        'red',
+        'orange',
+        'amber',
+        'yellow',
+        'lime',
+        'green',
+        'emerald',
+        'teal',
+        'cyan',
+        'sky',
+        'blue',
+        'indigo',
+        'violet',
+        'purple',
+        'fuchsia',
+        'pink',
+        'rose',
       ].flatMap((f) => [
         `  ${f}: {`,
         `    50: '#aaa',`,
@@ -82,9 +99,9 @@ describe('Tailwind importer', () => {
         `    800: '#aaa',`,
         `    900: '#aaa',`,
         `    950: '#aaa',`,
-        `  },`,
+        '  },',
       ]),
-      "}",
+      '}',
     ].join('\n');
     const parsed = parseTailwindColors(fake);
     assert.equal(Object.keys(parsed).length, 23); // 22 families + _mono
@@ -151,10 +168,10 @@ describe('Tailwind importer', () => {
     const atom = Palette.parse(loadAtom('palettes/tailwind-css/4.0.0/atom.yaml'));
     const p = atom.provenance;
     assert.ok(p, 'provenance is required');
-    assert.match(p.source!, /tailwindlabs\/tailwindcss/);
+    assert.match(p.source ?? '', /tailwindlabs\/tailwindcss/);
     assert.equal(p.license, 'MIT');
-    assert.match(p.attribution!, /Tailwind/);
-    assert.match(p.importedFromVersion!, /v3\.4\.17/);
+    assert.match(p.attribution ?? '', /Tailwind/);
+    assert.match(p.importedFromVersion ?? '', /v3\.4\.17/);
   });
 });
 
@@ -182,20 +199,41 @@ describe('Open Color importer', () => {
   });
 
   test('buildOpenColorPalette throws on missing hue', () => {
-    const fake = { white: '#ffffff', black: '#000000', gray: Array(10).fill('#888') } as any;
+    const fake = {
+      white: '#ffffff',
+      black: '#000000',
+      gray: Array(10).fill('#888'),
+    } as unknown as Parameters<typeof buildOpenColorPalette>[0];
     assert.throws(() => buildOpenColorPalette(fake), /hue "red"/);
   });
 
   test('buildOpenColorPalette throws on wrong shade count', () => {
-    const fake: any = {
-      white: '#fff', black: '#000',
+    const fake: Record<string, unknown> = {
+      white: '#fff',
+      black: '#000',
       gray: Array(9).fill('#888'),
     };
     // Add the other 12 hues with 10 shades each so we fail on gray specifically.
-    for (const h of ['red', 'pink', 'grape', 'violet', 'indigo', 'blue', 'cyan', 'teal', 'green', 'lime', 'yellow', 'orange']) {
+    for (const h of [
+      'red',
+      'pink',
+      'grape',
+      'violet',
+      'indigo',
+      'blue',
+      'cyan',
+      'teal',
+      'green',
+      'lime',
+      'yellow',
+      'orange',
+    ]) {
       fake[h] = Array(10).fill('#888');
     }
-    assert.throws(() => buildOpenColorPalette(fake), /hue "gray".*9 shades.*10/);
+    assert.throws(
+      () => buildOpenColorPalette(fake as unknown as Parameters<typeof buildOpenColorPalette>[0]),
+      /hue "gray".*9 shades.*10/,
+    );
   });
 
   test('emitted atom validates against the Palette schema', () => {
@@ -234,32 +272,53 @@ describe('Open Color importer', () => {
     const atom = Palette.parse(loadAtom('palettes/open-color/1.9.1/atom.yaml'));
     const p = atom.provenance;
     assert.ok(p, 'provenance is required');
-    assert.match(p.source!, /yeun\/open-color/);
+    assert.match(p.source ?? '', /yeun\/open-color/);
     assert.equal(p.license, 'MIT');
-    assert.match(p.attribution!, /Yeun/);
+    assert.match(p.attribution ?? '', /Yeun/);
     assert.equal(p.importedFromVersion, 'v1.9.1');
   });
 });
 
 describe('Catppuccin importer', () => {
-  function makeFakeFlavor(dark: boolean) {
+  function makeFakeFlavor(dark: boolean, missing?: string) {
     const colors: Record<string, { name: string; order: number; hex: string }> = {};
     const order = [
-      'rosewater', 'flamingo', 'pink', 'mauve', 'red', 'maroon', 'peach', 'yellow',
-      'green', 'teal', 'sky', 'sapphire', 'blue', 'lavender',
-      'text', 'subtext1', 'subtext0',
-      'overlay2', 'overlay1', 'overlay0',
-      'surface2', 'surface1', 'surface0',
-      'base', 'mantle', 'crust',
+      'rosewater',
+      'flamingo',
+      'pink',
+      'mauve',
+      'red',
+      'maroon',
+      'peach',
+      'yellow',
+      'green',
+      'teal',
+      'sky',
+      'sapphire',
+      'blue',
+      'lavender',
+      'text',
+      'subtext1',
+      'subtext0',
+      'overlay2',
+      'overlay1',
+      'overlay0',
+      'surface2',
+      'surface1',
+      'surface0',
+      'base',
+      'mantle',
+      'crust',
     ];
     order.forEach((name, i) => {
       colors[name] = { name: name[0].toUpperCase() + name.slice(1), order: i, hex: '#abcdef' };
     });
-    return { name: 'X', order: 0, dark, colors };
+    const kept = Object.entries(colors).filter(([name]) => name !== missing);
+    return { name: 'X', order: 0, dark, colors: Object.fromEntries(kept) };
   }
 
   test('buildCatppuccinPalette emits 26 swatches per flavor', () => {
-    const fakeSrc: any = {
+    const fakeSrc = {
       version: '1.8.0',
       latte: makeFakeFlavor(false),
       frappe: makeFakeFlavor(true),
@@ -273,14 +332,13 @@ describe('Catppuccin importer', () => {
   });
 
   test('throws on missing color in a flavor', () => {
-    const fakeSrc: any = {
+    const fakeSrc = {
       version: '1.8.0',
       latte: makeFakeFlavor(false),
       frappe: makeFakeFlavor(true),
       macchiato: makeFakeFlavor(true),
-      mocha: makeFakeFlavor(true),
+      mocha: makeFakeFlavor(true, 'mauve'),
     };
-    delete fakeSrc.mocha.colors.mauve;
     assert.throws(() => buildCatppuccinPalette(fakeSrc, 'mocha'), /missing color "mauve"/);
   });
 
@@ -294,16 +352,14 @@ describe('Catppuccin importer', () => {
       const raw = loadAtom(`palettes/${slug}/1.0.0/atom.yaml`);
       const result = Palette.safeParse(raw);
       if (!result.success) {
-        assert.fail(
-          `${slug} schema invalid: ${JSON.stringify(result.error.issues, null, 2)}`,
-        );
+        assert.fail(`${slug} schema invalid: ${JSON.stringify(result.error.issues, null, 2)}`);
       }
       const atom = result.data;
       assert.equal(atom.swatches.length, 26, `${slug} should have 26 swatches`);
       assert.ok(atom.provenance, `${slug} needs provenance`);
-      assert.match(atom.provenance!.source!, /catppuccin\/palette/);
-      assert.equal(atom.provenance!.license, 'MIT');
-      assert.match(atom.provenance!.attribution!, /Catppuccin/);
+      assert.match(atom.provenance?.source ?? '', /catppuccin\/palette/);
+      assert.equal(atom.provenance?.license, 'MIT');
+      assert.match(atom.provenance?.attribution ?? '', /Catppuccin/);
     }
   });
 

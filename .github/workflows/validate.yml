@@ -35,3 +35,6 @@ jobs:
 
       - name: Validate library
         run: pnpm validate
+
+      - name: Test
+        run: pnpm test
